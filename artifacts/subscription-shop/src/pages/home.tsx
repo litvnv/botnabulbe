@@ -89,11 +89,6 @@ export default function Home() {
                 Все планы
               </button>
             </Link>
-            <Link href="/orders">
-              <button className="px-6 py-3 rounded-lg border border-border text-foreground font-semibold hover:bg-muted transition-colors">
-                Мои заказы
-              </button>
-            </Link>
           </div>
         </div>
       </section>

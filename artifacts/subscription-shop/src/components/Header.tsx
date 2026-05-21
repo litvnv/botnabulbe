@@ -31,12 +31,6 @@ export function Header({ activePage }: HeaderProps) {
           >
             Все планы
           </Link>
-          <Link
-            href="/orders"
-            className={`hover:text-foreground transition-colors ${activePage === "orders" ? "text-foreground" : ""}`}
-          >
-            Заказы
-          </Link>
         </nav>
         <Link href="/cart">
           <button className="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity text-sm font-semibold">
