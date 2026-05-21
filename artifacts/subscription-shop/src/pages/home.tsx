@@ -3,6 +3,7 @@ import { useListProducts, useGetCart, useAddToCart, getGetCartQueryKey } from "@
 import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingCart, Zap, Star } from "lucide-react";
 import { useState } from "react";
+import { Header } from "@/components/Header";
 
 type Product = {
   id: number;
@@ -67,28 +68,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/">
-            <span className="font-mono font-bold text-xl tracking-tight text-foreground">SubAI<span className="text-primary">.</span>shop</span>
-          </Link>
-          <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-muted-foreground">
-            <Link href="/products" className="hover:text-foreground transition-colors">Все планы</Link>
-            <Link href="/orders" className="hover:text-foreground transition-colors">Заказы</Link>
-          </nav>
-          <Link href="/cart">
-            <button className="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity text-sm font-semibold">
-              <ShoppingCart size={16} />
-              Корзина
-              {(cart?.itemCount ?? 0) > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center">
-                  {cart?.itemCount}
-                </span>
-              )}
-            </button>
-          </Link>
-        </div>
-      </header>
+      <Header />
 
       <section className="border-b border-border bg-gradient-to-br from-background via-violet-50/30 to-emerald-50/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
@@ -155,7 +135,7 @@ export default function Home() {
 
       <footer className="border-t border-border mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-sm text-muted-foreground">
-          SubAI.shop &mdash; Ваш надёжный источник ИИ-подписок
+          🥔 Бот на Бульбе &mdash; Ваш надёжный источник ИИ-подписок
         </div>
       </footer>
     </div>

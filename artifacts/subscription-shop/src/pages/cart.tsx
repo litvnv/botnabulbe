@@ -11,6 +11,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Trash2, Plus, Minus, ShoppingCart } from "lucide-react";
 import { useState } from "react";
+import { Header } from "@/components/Header";
 
 function brandColor(brand: string) {
   if (brand === "claude") return "bg-violet-100 text-violet-700";
@@ -78,24 +79,7 @@ export default function Cart() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/">
-            <span className="font-mono font-bold text-xl tracking-tight text-foreground">SubAI<span className="text-primary">.</span>shop</span>
-          </Link>
-          <Link href="/cart">
-            <button className="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity text-sm font-semibold">
-              <ShoppingCart size={16} />
-              Корзина
-              {(cart?.itemCount ?? 0) > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center">
-                  {cart?.itemCount}
-                </span>
-              )}
-            </button>
-          </Link>
-        </div>
-      </header>
+      <Header activePage="cart" />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <Link href="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">

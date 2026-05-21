@@ -138,7 +138,10 @@ export default function Admin() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/">
-              <span className="font-mono font-bold text-xl tracking-tight text-foreground">SubAI<span className="text-primary">.</span>shop</span>
+              <span className="flex items-center gap-1.5 font-mono font-bold text-xl tracking-tight text-foreground">
+                <span className="animate-pulse text-2xl">🥔</span>
+                <span>Бот на Бульбе</span>
+              </span>
             </Link>
             <span className="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-xs font-bold">ADMIN</span>
           </div>
