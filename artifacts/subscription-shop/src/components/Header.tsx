@@ -9,9 +9,9 @@ interface HeaderProps {
 export function Logo() {
   return (
     <Link href="/">
-      <span className="flex items-center gap-1.5 font-mono font-bold text-xl tracking-tight text-foreground select-none cursor-pointer">
-        <span className="animate-pulse text-2xl">🥔</span>
-        <span>Бот на Бульбе</span>
+      <span className="flex items-center gap-2 select-none cursor-pointer">
+        <img src="/logo.png" alt="Бот на Бульбе" className="h-10 w-10 object-contain" />
+        <span className="font-extrabold text-xl tracking-tight text-foreground">Бот на Бульбе</span>
       </span>
     </Link>
   );

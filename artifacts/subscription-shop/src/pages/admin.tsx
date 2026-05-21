@@ -47,8 +47,8 @@ function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <span className="text-5xl animate-pulse">🥔</span>
-          <h1 className="mt-4 text-2xl font-extrabold text-foreground">Бот на Бульбе</h1>
+          <img src="/logo.png" alt="Бот на Бульбе" className="h-24 w-24 object-contain mx-auto" />
+          <h1 className="mt-2 text-2xl font-extrabold text-foreground">Бот на Бульбе</h1>
           <p className="mt-1 text-sm text-muted-foreground">Панель администратора</p>
         </div>
         <form onSubmit={handleSubmit} className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
@@ -217,9 +217,9 @@ function AdminPanel() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/">
-              <span className="flex items-center gap-1.5 font-mono font-bold text-xl tracking-tight text-foreground">
-                <span className="animate-pulse text-2xl">🥔</span>
-                <span>Бот на Бульбе</span>
+              <span className="flex items-center gap-2 select-none cursor-pointer">
+                <img src="/logo.png" alt="Бот на Бульбе" className="h-9 w-9 object-contain" />
+                <span className="font-extrabold text-xl tracking-tight text-foreground">Бот на Бульбе</span>
               </span>
             </Link>
             <span className="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-xs font-bold">ADMIN</span>
