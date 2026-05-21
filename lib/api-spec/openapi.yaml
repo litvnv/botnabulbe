@@ -66,6 +66,63 @@ paths:
                 $ref: "#/components/schemas/Product"
         "404":
           description: Not found
+    put:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /products/create:
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a new product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Created product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
 
   /cart:
     get:
@@ -340,6 +397,29 @@ components:
           type: string
         customerName:
           type: string
+
+    ProductInput:
+      type: object
+      required: [name, description, price, brand, tier, features, popular]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        brand:
+          type: string
+        tier:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        popular:
+          type: boolean
+        pricePerMonth:
+          type: ["number", "null"]
 
     StoreStats:
       type: object

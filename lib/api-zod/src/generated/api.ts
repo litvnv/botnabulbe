@@ -54,6 +54,60 @@ export const GetProductResponse = zod.object({
 
 
 /**
+ * @summary Update a product
+ */
+export const UpdateProductParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateProductBody = zod.object({
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "brand": zod.string(),
+  "tier": zod.string(),
+  "features": zod.array(zod.string()),
+  "popular": zod.boolean(),
+  "pricePerMonth": zod.number().nullish()
+})
+
+export const UpdateProductResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "brand": zod.string().describe('claude or chatgpt'),
+  "tier": zod.string().describe('basic, pro, team'),
+  "features": zod.array(zod.string()),
+  "popular": zod.boolean(),
+  "pricePerMonth": zod.number().nullish()
+})
+
+
+/**
+ * @summary Delete a product
+ */
+export const DeleteProductParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
+ * @summary Create a new product
+ */
+export const CreateProductBody = zod.object({
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "brand": zod.string(),
+  "tier": zod.string(),
+  "features": zod.array(zod.string()),
+  "popular": zod.boolean(),
+  "pricePerMonth": zod.number().nullish()
+})
+
+
+/**
  * @summary Get current cart
  */
 export const GetCartResponse = zod.object({

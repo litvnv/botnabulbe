@@ -15,5 +15,6 @@ export * from './order';
 export * from './orderInput';
 export * from './orderItem';
 export * from './product';
+export * from './productInput';
 export * from './storeStats';
 export * from './storeStatsPopularProductsItem';

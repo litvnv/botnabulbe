@@ -69,6 +69,18 @@ export interface OrderInput {
   customerName: string;
 }
 
+export interface ProductInput {
+  name: string;
+  description: string;
+  price: number;
+  brand: string;
+  tier: string;
+  features: string[];
+  popular: boolean;
+  /** @nullable */
+  pricePerMonth?: number | null;
+}
+
 export type StoreStatsPopularProductsItem = {
   productId: number;
   productName: string;

@@ -12,6 +12,17 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Trash2, Plus, Minus, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 
+function brandColor(brand: string) {
+  if (brand === "claude") return "bg-violet-100 text-violet-700";
+  if (brand === "chatgpt") return "bg-emerald-100 text-emerald-700";
+  return "bg-orange-100 text-orange-700";
+}
+function brandInitial(brand: string) {
+  if (brand === "claude") return "C";
+  if (brand === "chatgpt") return "G";
+  return "X";
+}
+
 export default function Cart() {
   const { data: cart, isLoading } = useGetCart();
   const updateItem = useUpdateCartItem();
@@ -39,18 +50,15 @@ export default function Cart() {
 
   function validate() {
     const errs: typeof errors = {};
-    if (!form.name.trim()) errs.name = "Name is required";
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Valid email is required";
+    if (!form.name.trim()) errs.name = "Введите ваше имя";
+    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Введите корректный email";
     return errs;
   }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const errs = validate();
-    if (Object.keys(errs).length) {
-      setErrors(errs);
-      return;
-    }
+    if (Object.keys(errs).length) { setErrors(errs); return; }
     setErrors({});
     setSubmitting(true);
     createOrder.mutate(
@@ -78,7 +86,7 @@ export default function Cart() {
           <Link href="/cart">
             <button className="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity text-sm font-semibold">
               <ShoppingCart size={16} />
-              Cart
+              Корзина
               {(cart?.itemCount ?? 0) > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center">
                   {cart?.itemCount}
@@ -91,76 +99,58 @@ export default function Cart() {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <Link href="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-          <ArrowLeft size={14} /> Continue shopping
+          <ArrowLeft size={14} /> Продолжить покупки
         </Link>
-        <h1 className="text-3xl font-extrabold text-foreground mb-8">Your Cart</h1>
+        <h1 className="text-3xl font-extrabold text-foreground mb-8">Ваша корзина</h1>
 
         {isLoading ? (
-          <div className="space-y-4">
-            {[1, 2].map((i) => <div key={i} className="h-24 rounded-xl bg-muted animate-pulse" />)}
-          </div>
+          <div className="space-y-4">{[1, 2].map((i) => <div key={i} className="h-24 rounded-xl bg-muted animate-pulse" />)}</div>
         ) : isEmpty ? (
           <div className="text-center py-24 space-y-4">
             <ShoppingCart size={56} className="mx-auto text-muted-foreground/30" />
-            <p className="text-xl font-semibold text-muted-foreground">Your cart is empty</p>
-            <p className="text-sm text-muted-foreground">Add some AI subscriptions to get started</p>
+            <p className="text-xl font-semibold text-muted-foreground">Корзина пуста</p>
+            <p className="text-sm text-muted-foreground">Добавьте ИИ-подписки, чтобы начать</p>
             <Link href="/products">
               <button className="mt-4 px-6 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
-                Browse Plans
+                Выбрать план
               </button>
             </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
             <div className="lg:col-span-3 space-y-3">
-              {cart!.items.map((item) => {
-                const isViolet = item.product.brand === "claude";
-                return (
-                  <div key={item.productId} className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card">
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-lg shrink-0 ${isViolet ? "bg-violet-100 text-violet-700" : "bg-emerald-100 text-emerald-700"}`}>
-                      {isViolet ? "C" : "G"}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="font-semibold text-foreground truncate">{item.product.name}</div>
-                      <div className="text-sm text-muted-foreground">${item.product.price.toFixed(2)} each</div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => handleQuantity(item.productId, item.quantity - 1)}
-                        className="w-7 h-7 rounded-md border border-border flex items-center justify-center hover:bg-muted transition-colors"
-                      >
-                        <Minus size={12} />
-                      </button>
-                      <span className="w-8 text-center font-semibold text-sm">{item.quantity}</span>
-                      <button
-                        onClick={() => handleQuantity(item.productId, item.quantity + 1)}
-                        className="w-7 h-7 rounded-md border border-border flex items-center justify-center hover:bg-muted transition-colors"
-                      >
-                        <Plus size={12} />
-                      </button>
-                    </div>
-                    <div className="w-20 text-right font-semibold">${item.subtotal.toFixed(2)}</div>
-                    <button
-                      onClick={() => handleRemove(item.productId)}
-                      className="text-muted-foreground hover:text-destructive transition-colors ml-1"
-                    >
-                      <Trash2 size={16} />
+              {cart!.items.map((item) => (
+                <div key={item.productId} className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card">
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-lg shrink-0 ${brandColor(item.product.brand)}`}>
+                    {brandInitial(item.product.brand)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-semibold text-foreground truncate">{item.product.name}</div>
+                    <div className="text-sm text-muted-foreground">${item.product.price.toFixed(2)} за шт.</div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button onClick={() => handleQuantity(item.productId, item.quantity - 1)} className="w-7 h-7 rounded-md border border-border flex items-center justify-center hover:bg-muted transition-colors">
+                      <Minus size={12} />
+                    </button>
+                    <span className="w-8 text-center font-semibold text-sm">{item.quantity}</span>
+                    <button onClick={() => handleQuantity(item.productId, item.quantity + 1)} className="w-7 h-7 rounded-md border border-border flex items-center justify-center hover:bg-muted transition-colors">
+                      <Plus size={12} />
                     </button>
                   </div>
-                );
-              })}
-
-              <button
-                onClick={() => clearCart.mutate(undefined, { onSuccess: invalidateCart })}
-                className="text-sm text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1 mt-2"
-              >
-                <Trash2 size={13} /> Clear cart
+                  <div className="w-20 text-right font-semibold">${item.subtotal.toFixed(2)}</div>
+                  <button onClick={() => handleRemove(item.productId)} className="text-muted-foreground hover:text-destructive transition-colors ml-1">
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              ))}
+              <button onClick={() => clearCart.mutate(undefined, { onSuccess: invalidateCart })} className="text-sm text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1 mt-2">
+                <Trash2 size={13} /> Очистить корзину
               </button>
             </div>
 
             <div className="lg:col-span-2">
               <div className="rounded-2xl border border-border bg-card p-6 sticky top-24">
-                <h2 className="font-bold text-lg mb-4">Order Summary</h2>
+                <h2 className="font-bold text-lg mb-4">Итог заказа</h2>
                 <div className="space-y-2 mb-4">
                   {cart!.items.map((item) => (
                     <div key={item.productId} className="flex justify-between text-sm">
@@ -170,18 +160,18 @@ export default function Cart() {
                   ))}
                 </div>
                 <div className="border-t border-border pt-3 mb-6 flex justify-between font-bold text-lg">
-                  <span>Total</span>
+                  <span>Итого</span>
                   <span>${cart!.total.toFixed(2)}</span>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3">
                   <div>
-                    <label className="block text-sm font-medium mb-1">Your Name</label>
+                    <label className="block text-sm font-medium mb-1">Ваше имя</label>
                     <input
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                      placeholder="John Doe"
+                      placeholder="Иван Иванов"
                       className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
                     {errors.name && <p className="text-xs text-destructive mt-1">{errors.name}</p>}
@@ -192,7 +182,7 @@ export default function Cart() {
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                      placeholder="john@example.com"
+                      placeholder="ivan@example.com"
                       className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
                     {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
@@ -202,7 +192,7 @@ export default function Cart() {
                     disabled={submitting}
                     className="w-full py-3 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90 transition-opacity disabled:opacity-60"
                   >
-                    {submitting ? "Placing Order..." : "Place Order"}
+                    {submitting ? "Оформляем заказ..." : "Оформить заказ"}
                   </button>
                 </form>
               </div>

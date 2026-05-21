@@ -9,6 +9,7 @@ import Cart from "@/pages/cart";
 import Orders from "@/pages/orders";
 import OrderDetail from "@/pages/order-detail";
 import CheckoutSuccess from "@/pages/checkout-success";
+import Admin from "@/pages/admin";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/orders" component={Orders} />
       <Route path="/orders/:id" component={OrderDetail} />
       <Route path="/checkout/success" component={CheckoutSuccess} />
+      <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
   );

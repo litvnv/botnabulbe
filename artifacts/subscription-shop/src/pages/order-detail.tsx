@@ -17,7 +17,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
           <Link href="/cart">
             <button className="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity text-sm font-semibold">
               <ShoppingCart size={16} />
-              Cart
+              Корзина
               {(cart?.itemCount ?? 0) > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center">
                   {cart?.itemCount}
@@ -30,7 +30,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
 
       <main className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
         <Link href="/orders" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-          <ArrowLeft size={14} /> Back to orders
+          <ArrowLeft size={14} /> Назад к заказам
         </Link>
 
         {isLoading ? (
@@ -40,24 +40,22 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
           </div>
         ) : !order ? (
           <div className="text-center py-24">
-            <p className="text-xl font-semibold text-muted-foreground">Order not found</p>
+            <p className="text-xl font-semibold text-muted-foreground">Заказ не найден</p>
           </div>
         ) : (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h1 className="text-3xl font-extrabold text-foreground">Order #{order.id}</h1>
-              <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"
-              }`}>
-                {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+              <h1 className="text-3xl font-extrabold text-foreground">Заказ #{order.id}</h1>
+              <span className={`px-3 py-1 rounded-full text-sm font-semibold ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
+                {order.status === "paid" ? "Оплачен" : order.status}
               </span>
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-5 space-y-3">
-              <h2 className="font-semibold text-foreground mb-3">Customer</h2>
+            <div className="rounded-xl border border-border bg-card p-5">
+              <h2 className="font-semibold text-foreground mb-3">Покупатель</h2>
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div>
-                  <div className="text-muted-foreground">Name</div>
+                  <div className="text-muted-foreground">Имя</div>
                   <div className="font-medium text-foreground">{order.customerName}</div>
                 </div>
                 <div>
@@ -65,36 +63,36 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
                   <div className="font-medium text-foreground">{order.customerEmail}</div>
                 </div>
                 <div>
-                  <div className="text-muted-foreground">Date</div>
+                  <div className="text-muted-foreground">Дата</div>
                   <div className="font-medium text-foreground">
-                    {new Date(order.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                    {new Date(order.createdAt).toLocaleDateString("ru-RU", { year: "numeric", month: "long", day: "numeric" })}
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="rounded-xl border border-border bg-card p-5">
-              <h2 className="font-semibold text-foreground mb-4">Items</h2>
+              <h2 className="font-semibold text-foreground mb-4">Позиции</h2>
               <div className="space-y-3">
                 {(order.items as Array<{ productId: number; quantity: number; price: number; productName: string }>).map((item, i) => (
                   <div key={i} className="flex items-center justify-between py-2 border-b border-border last:border-0">
                     <div>
                       <div className="font-medium text-foreground">{item.productName}</div>
-                      <div className="text-sm text-muted-foreground">Qty: {item.quantity} &times; ${item.price.toFixed(2)}</div>
+                      <div className="text-sm text-muted-foreground">{item.quantity} шт. &times; ${item.price.toFixed(2)}</div>
                     </div>
                     <div className="font-semibold">${(item.price * item.quantity).toFixed(2)}</div>
                   </div>
                 ))}
               </div>
               <div className="mt-4 pt-3 border-t border-border flex justify-between font-bold text-lg">
-                <span>Total</span>
+                <span>Итого</span>
                 <span>${Number(order.total).toFixed(2)}</span>
               </div>
             </div>
 
             <Link href="/products">
               <button className="w-full py-3 rounded-lg border border-border text-foreground font-semibold hover:bg-muted transition-colors">
-                Buy More Subscriptions
+                Купить ещё подписки
               </button>
             </Link>
           </div>
