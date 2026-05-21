@@ -9,9 +9,9 @@ interface HeaderProps {
 export function Logo() {
   return (
     <Link href="/">
-      <span className="flex items-center gap-2 select-none cursor-pointer">
-        <img src="/logo.png" alt="Бот на Бульбе" className="h-12 w-auto object-contain" />
-        <span className="font-extrabold text-xl tracking-tight text-foreground">Бот на Бульбе</span>
+      <span className="flex items-center gap-3 select-none cursor-pointer">
+        <img src="/logo.png" alt="Бот на Бульбе" className="h-16 w-auto object-contain" />
+        <span className="font-extrabold text-3xl tracking-tight text-foreground leading-none">Бот на Бульбе</span>
       </span>
     </Link>
   );
@@ -22,7 +22,7 @@ export function Header({ activePage }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
         <Logo />
         <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-muted-foreground">
           <Link
