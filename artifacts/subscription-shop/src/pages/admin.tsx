@@ -10,7 +10,76 @@ import {
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Trash2, Pencil, Plus, X, BarChart3, Package, ShoppingCart, TrendingUp } from "lucide-react";
+import { Trash2, Pencil, Plus, X, BarChart3, Package, ShoppingCart, TrendingUp, Lock } from "lucide-react";
+
+const ADMIN_AUTH_KEY = "admin_auth";
+
+function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (res.ok) {
+        sessionStorage.setItem(ADMIN_AUTH_KEY, "1");
+        onSuccess();
+      } else {
+        const data = await res.json() as { error?: string };
+        setError(data.error ?? "Неверный пароль");
+      }
+    } catch {
+      setError("Ошибка соединения с сервером");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+      <div className="w-full max-w-sm">
+        <div className="text-center mb-8">
+          <span className="text-5xl animate-pulse">🥔</span>
+          <h1 className="mt-4 text-2xl font-extrabold text-foreground">Бот на Бульбе</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Панель администратора</p>
+        </div>
+        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+          <div className="flex items-center gap-2 text-muted-foreground mb-2">
+            <Lock size={16} />
+            <span className="text-sm font-medium">Введите пароль</span>
+          </div>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Пароль"
+            autoFocus
+            className="w-full px-4 py-2.5 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm"
+          />
+          {error && <p className="text-sm text-destructive">{error}</p>}
+          <button
+            type="submit"
+            disabled={loading || !password}
+            className="w-full py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
+          >
+            {loading ? "Проверка..." : "Войти"}
+          </button>
+        </form>
+        <p className="text-center mt-4 text-xs text-muted-foreground">
+          <Link href="/" className="hover:text-foreground transition-colors">← На главную</Link>
+        </p>
+      </div>
+    </div>
+  );
+}
 
 type ProductForm = {
   name: string;
@@ -44,6 +113,16 @@ const BRAND_LABELS: Record<string, string> = { claude: "Claude", chatgpt: "ChatG
 const TIER_LABELS: Record<string, string> = { basic: "Basic", pro: "Pro", team: "Team" };
 
 export default function Admin() {
+  const [authed, setAuthed] = useState(() => sessionStorage.getItem(ADMIN_AUTH_KEY) === "1");
+
+  if (!authed) {
+    return <AdminLogin onSuccess={() => setAuthed(true)} />;
+  }
+
+  return <AdminPanel />;
+}
+
+function AdminPanel() {
   const { data: products, isLoading: productsLoading } = useListProducts();
   const { data: stats } = useGetStats();
   const { data: orders } = useListOrders();
