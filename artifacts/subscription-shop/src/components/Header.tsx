@@ -10,7 +10,7 @@ export function Logo() {
   return (
     <Link href="/">
       <span className="flex items-center gap-2 select-none cursor-pointer">
-        <img src="/logo.png" alt="Бот на Бульбе" className="h-10 w-10 object-contain" />
+        <img src="/logo.png" alt="Бот на Бульбе" className="h-12 w-auto object-contain" />
         <span className="font-extrabold text-xl tracking-tight text-foreground">Бот на Бульбе</span>
       </span>
     </Link>
