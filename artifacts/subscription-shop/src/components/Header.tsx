@@ -10,7 +10,7 @@ export function Logo() {
   return (
     <Link href="/">
       <span className="flex items-center gap-3 select-none cursor-pointer">
-        <img src="/logo.png" alt="Логотип SubAI.shop — Бот на Бульбе" className="h-20 w-auto object-contain" />
+        <img src="/logo.png" alt="Логотип SubAI.shop — Бот на Бульбе" className="h-24 w-auto object-contain" />
         <span className="font-extrabold text-3xl tracking-tight text-foreground leading-none">Бот на Бульбе</span>
       </span>
     </Link>
@@ -21,8 +21,8 @@ export function Header({ activePage }: HeaderProps) {
   const { data: cart } = useGetCart();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-sm overflow-visible">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between overflow-visible">
         <Logo />
         <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-muted-foreground">
           <Link
