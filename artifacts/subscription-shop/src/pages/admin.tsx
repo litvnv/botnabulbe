@@ -309,7 +309,7 @@ function AdminPanel() {
                         </span>
                         <span className="font-semibold">{Number(order.total)} Br</span>
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
-                          {order.status === "paid" ? "Оплачен" : order.status}
+                          {order.status === "paid" ? "Оформлен заказ" : order.status}
                         </span>
                       </div>
                     </div>
@@ -565,7 +565,7 @@ function AdminPanel() {
                         <td className="px-4 py-3 text-right font-semibold">{Math.round(Number(order.total))} Br</td>
                         <td className="px-4 py-3 text-right">
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
-                            {order.status === "paid" ? "Оплачен" : order.status}
+                            {order.status === "paid" ? "Оформлен заказ" : order.status}
                           </span>
                         </td>
                       </tr>

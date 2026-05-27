@@ -30,7 +30,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
             <div className="flex items-center justify-between">
               <h1 className="text-3xl font-extrabold text-foreground">Заказ #{order.id}</h1>
               <span className={`px-3 py-1 rounded-full text-sm font-semibold ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
-                {order.status === "paid" ? "Оплачен" : order.status}
+                {order.status === "paid" ? "Оформлен заказ" : order.status}
               </span>
             </div>
 

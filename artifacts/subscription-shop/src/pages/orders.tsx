@@ -37,7 +37,7 @@ export default function Orders() {
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-semibold text-foreground">Заказ #{order.id}</span>
                     <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
-                      {order.status === "paid" ? "Оплачен" : order.status}
+                      {order.status === "paid" ? "Оформлен заказ" : order.status}
                     </span>
                   </div>
                   <div className="text-sm text-muted-foreground mb-2">{order.customerName} &mdash; {order.customerEmail}</div>
