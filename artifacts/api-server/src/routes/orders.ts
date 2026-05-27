@@ -81,6 +81,33 @@ router.post("/orders", async (req, res): Promise<void> => {
   // Clear cart after order
   cart.clear();
 
+  // Send Telegram notification
+  const botToken = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (botToken && chatId) {
+    const itemLines = items.map((i) => `• ${i.productName} × ${i.quantity} — ${i.price * i.quantity} Br`).join("\n");
+    const contacts = [
+      parsed.data.customerPhone ? `📱 ${parsed.data.customerPhone}` : null,
+      parsed.data.customerLogin ? `💬 ${parsed.data.customerLogin}` : null,
+      parsed.data.customerEmail ? `✉️ ${parsed.data.customerEmail}` : null,
+    ].filter(Boolean).join("\n");
+    const text = [
+      `🛒 *Новый заказ #${order.id}*`,
+      ``,
+      `👤 *${parsed.data.customerName}*`,
+      contacts,
+      ``,
+      itemLines,
+      ``,
+      `💰 *Итого: ${total} Br*`,
+    ].join("\n");
+    fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text, parse_mode: "Markdown" }),
+    }).catch(() => {});
+  }
+
   res.status(201).json(GetOrderResponse.parse(mapOrder(order)));
 });
 
