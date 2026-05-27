@@ -91,6 +91,7 @@ export default function Home() {
   }
 
   const brands = ["claude", "chatgpt", "grok"];
+  const BRAND_ORDER: Record<string, number> = { claude: 0, chatgpt: 1, grok: 2 };
   const byBrand = (brand: string) =>
     (products?.filter((p) => p.brand === brand) ?? [])
       .slice()
@@ -141,7 +142,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-foreground">Популярные подписки</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {products!.filter((p) => p.popular).map((product) => (
+              {products!.filter((p) => p.popular).slice().sort((a, b) => (BRAND_ORDER[a.brand] ?? 99) - (BRAND_ORDER[b.brand] ?? 99)).map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product as Product}
