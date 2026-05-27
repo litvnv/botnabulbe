@@ -49,7 +49,14 @@ export default function Products() {
     });
   }
 
-  const filtered = products?.filter((p) => filter === "all" || p.brand === filter) ?? [];
+  const brandOrder: Record<string, number> = { claude: 0, chatgpt: 1, grok: 2 };
+  const filtered = (products?.filter((p) => filter === "all" || p.brand === filter) ?? [])
+    .slice()
+    .sort((a, b) => {
+      const brandDiff = (brandOrder[a.brand] ?? 99) - (brandOrder[b.brand] ?? 99);
+      if (brandDiff !== 0) return brandDiff;
+      return (b.popular ? 1 : 0) - (a.popular ? 1 : 0);
+    });
 
   const filterOptions: { value: Filter; label: string; cls: string }[] = [
     { value: "all", label: "Все", cls: "bg-primary border-primary text-primary-foreground" },
