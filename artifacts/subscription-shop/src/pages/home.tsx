@@ -48,7 +48,7 @@ function brandSubtitle(brand: string) {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "SubAI.shop",
+  "name": "Бот на Бульбе",
   "url": "https://subai.shop",
   "logo": "https://subai.shop/logo.png",
   "description": "Магазин подписок на ИИ-инструменты: Claude, ChatGPT, Grok",
@@ -58,7 +58,7 @@ const organizationJsonLd = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "SubAI.shop",
+  "name": "Бот на Бульбе",
   "url": "https://subai.shop",
   "potentialAction": {
     "@type": "SearchAction",
@@ -99,8 +99,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Купить Claude и ChatGPT подписку — SubAI.shop"
-        description="Покупайте подписки на Claude, ChatGPT и Grok по выгодным ценам. Официальные ИИ-планы — Basic, Pro, Team — с мгновенной доставкой на SubAI.shop."
+        title="Купить Claude и ChatGPT подписку — Бот на Бульбе"
+        description="Покупайте подписки на Claude, ChatGPT и Grok по выгодным ценам. Официальные ИИ-планы — Basic, Pro, Team — с мгновенной доставкой на Бот на Бульбе."
         canonical="/"
       />
       <Helmet>

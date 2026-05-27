@@ -22,7 +22,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
     <div className="min-h-screen bg-background">
       <SEO
         title={order ? `Заказ #${order.id}` : `Заказ #${orderId}`}
-        description={order ? `Детали заказа #${order.id} на SubAI.shop — ${order.customerName}.` : "Детали заказа на SubAI.shop."}
+        description={order ? `Детали заказа #${order.id} на Бот на Бульбе — ${order.customerName}.` : "Детали заказа на Бот на Бульбе."}
         noindex={true}
       />
       <Helmet>

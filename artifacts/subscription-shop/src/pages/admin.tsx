@@ -151,7 +151,7 @@ export default function Admin() {
     <>
       <SEO
         title="Административная панель"
-        description="Управление продуктами и заказами SubAI.shop."
+        description="Управление продуктами и заказами Бот на Бульбе."
         noindex={true}
       />
       {!authed ? <AdminLogin onSuccess={() => setAuthed(true)} /> : <AdminPanel />}

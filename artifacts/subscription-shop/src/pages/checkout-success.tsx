@@ -11,7 +11,7 @@ export default function CheckoutSuccess() {
     <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4">
       <SEO
         title="Заказ оформлен"
-        description="Ваш заказ успешно оформлен на SubAI.shop. Подписка активирована — проверьте почту."
+        description="Ваш заказ успешно оформлен на Бот на Бульбе. В ближайшее время мы с вами свяжемся."
         noindex={true}
       />
       <main className="max-w-md w-full text-center space-y-6">

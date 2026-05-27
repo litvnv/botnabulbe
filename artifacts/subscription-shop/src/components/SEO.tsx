@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const SITE_NAME = "SubAI.shop";
+const SITE_NAME = "Бот на Бульбе";
 const SITE_URL = "https://subai.shop";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
 

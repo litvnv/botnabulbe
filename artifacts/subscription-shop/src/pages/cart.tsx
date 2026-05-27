@@ -101,7 +101,7 @@ export default function Cart() {
     <div className="min-h-screen bg-background">
       <SEO
         title="Корзина"
-        description="Просмотрите выбранные ИИ-подписки и оформите заказ на SubAI.shop."
+        description="Просмотрите выбранные ИИ-подписки и оформите заказ на Бот на Бульбе."
         canonical="/cart"
         noindex={true}
       />

@@ -107,7 +107,7 @@ export default function Products() {
     <div className="min-h-screen bg-background">
       <SEO
         title="Все планы подписки на ИИ — Claude Pro, ChatGPT Plus"
-        description="Каталог подписок на ИИ-инструменты: Claude Pro, ChatGPT Plus, Grok и другие тарифы. Сравните планы и выберите лучший для своих задач на SubAI.shop."
+        description="Каталог подписок на ИИ-инструменты: Claude Pro, ChatGPT Plus, Grok и другие тарифы. Сравните планы и выберите лучший для своих задач на Бот на Бульбе."
         canonical="/products"
       />
       <Helmet>

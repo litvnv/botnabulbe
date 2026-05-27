@@ -20,7 +20,7 @@ export default function Orders() {
     <div className="min-h-screen bg-background">
       <SEO
         title="Мои заказы"
-        description="История ваших заказов на SubAI.shop — просмотрите купленные ИИ-подписки и детали оформленных заказов."
+        description="История ваших заказов на Бот на Бульбе — просмотрите купленные ИИ-подписки и детали оформленных заказов."
         canonical="/orders"
         noindex={true}
       />
