@@ -34,16 +34,12 @@ function initYM() {
 function initGA() {
   if (!GA_ID) return;
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(script);
-
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function (...args: unknown[]) {
-    window.dataLayer!.push(args);
-  };
-  window.gtag("js", new Date());
+  if (!window.gtag) {
+    window.gtag = function (...args: unknown[]) {
+      window.dataLayer!.push(args);
+    };
+  }
   window.gtag("config", GA_ID, { send_page_view: false });
 }
 
