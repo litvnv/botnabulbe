@@ -107,21 +107,21 @@ export default function Home() {
 
 
       <section aria-label="Главный баннер" className="border-b border-border bg-gradient-to-br from-background via-violet-50/30 to-emerald-50/20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-6">
-            <Zap size={12} className="text-amber-500" />
-            Официальные подписки — Мгновенная доставка
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-5 max-w-full">
+            <Zap size={12} className="shrink-0 text-amber-500" />
+            <span className="truncate">Официальные подписки — Мгновенная доставка</span>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-foreground leading-tight tracking-tight mb-4">
-            Лучшие ИИ-инструменты<br />
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-tight tracking-tight mb-4">
+            Лучшие ИИ-инструменты<br className="hidden xs:block" />{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">в одном месте.</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto mb-8 px-2">
             Покупайте подписки на Claude, ChatGPT и Grok по выгодным ценам. Выберите план под свои задачи.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link href="/products">
-              <button className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
+          <div className="flex flex-col xs:flex-row items-stretch xs:items-center justify-center gap-3 px-4 xs:px-0">
+            <Link href="/products" className="w-full xs:w-auto">
+              <button className="w-full xs:w-auto px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
                 Все планы
               </button>
             </Link>
