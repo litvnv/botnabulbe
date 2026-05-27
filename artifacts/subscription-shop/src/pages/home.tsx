@@ -216,8 +216,14 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="border-t border-border mt-8 pt-4 text-center text-xs">
-            © {new Date().getFullYear()} Бот на Бульбе. Все права защищены.
+          <div className="border-t border-border mt-8 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <span>© {new Date().getFullYear()} Бот на Бульбе. Все права защищены.</span>
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+              <a href="/oferta" className="hover:text-foreground transition-colors">Оферта</a>
+              <a href="/privacy" className="hover:text-foreground transition-colors">Политика конфиденциальности</a>
+              <a href="/personal-data" className="hover:text-foreground transition-colors">Согласие на обработку данных</a>
+              <a href="/refund" className="hover:text-foreground transition-colors">Условия возврата</a>
+            </div>
           </div>
         </div>
       </footer>

@@ -10,6 +10,7 @@ import Orders from "@/pages/orders";
 import OrderDetail from "@/pages/order-detail";
 import CheckoutSuccess from "@/pages/checkout-success";
 import Admin from "@/pages/admin";
+import { Oferta, PrivacyPolicy, PersonalDataConsent, RefundPolicy } from "@/pages/legal";
 import { useEffect } from "react";
 import { trackPageView } from "@/lib/analytics";
 import { Header } from "@/components/Header";
@@ -55,6 +56,10 @@ function Router() {
         <Route path="/orders/:id" component={OrderDetail} />
         <Route path="/checkout/success" component={CheckoutSuccess} />
         <Route path="/admin" component={Admin} />
+        <Route path="/oferta" component={Oferta} />
+        <Route path="/privacy" component={PrivacyPolicy} />
+        <Route path="/personal-data" component={PersonalDataConsent} />
+        <Route path="/refund" component={RefundPolicy} />
         <Route component={NotFound} />
       </Switch>
     </>
