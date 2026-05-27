@@ -138,7 +138,7 @@ export default function Cart() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="font-semibold text-foreground truncate">{item.product.name}</div>
-                    <div className="text-sm text-muted-foreground">{item.product.price} Br за шт.</div>
+                    <div className="text-sm text-muted-foreground">{item.product.price} BYN за шт.</div>
                   </div>
                   <div className="flex items-center gap-2" role="group" aria-label={`Количество ${item.product.name}`}>
                     <button onClick={() => handleQuantity(item.productId, item.quantity - 1)} aria-label="Уменьшить количество" className="w-7 h-7 rounded-md border border-border flex items-center justify-center hover:bg-muted transition-colors">
@@ -149,7 +149,7 @@ export default function Cart() {
                       <Plus size={12} aria-hidden="true" />
                     </button>
                   </div>
-                  <div className="w-24 text-right font-semibold">{item.subtotal} Br</div>
+                  <div className="w-24 text-right font-semibold">{item.subtotal} BYN</div>
                   <button onClick={() => handleRemove(item.productId)} aria-label={`Удалить ${item.product.name}`} className="text-muted-foreground hover:text-destructive transition-colors ml-1">
                     <Trash2 size={16} aria-hidden="true" />
                   </button>
@@ -167,13 +167,13 @@ export default function Cart() {
                   {cart!.items.map((item) => (
                     <div key={item.productId} className="flex justify-between text-sm">
                       <span className="text-muted-foreground truncate mr-2">{item.product.name} x{item.quantity}</span>
-                      <span className="font-medium shrink-0">{item.subtotal} Br</span>
+                      <span className="font-medium shrink-0">{item.subtotal} BYN</span>
                     </div>
                   ))}
                 </div>
                 <div className="border-t border-border pt-3 mb-6 flex justify-between font-bold text-lg">
                   <span>Итого</span>
-                  <span>{cart!.total} Br</span>
+                  <span>{cart!.total} BYN</span>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3" aria-label="Форма оформления заказа">

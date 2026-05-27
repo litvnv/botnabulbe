@@ -232,8 +232,8 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
         </ul>
         <div className="pt-3 border-t border-border flex items-end justify-between gap-3">
           <div>
-            <div className="text-2xl font-extrabold text-foreground">{product.price} Br</div>
-            {product.pricePerMonth && <div className="text-xs text-muted-foreground">{product.pricePerMonth} Br/мес</div>}
+            <div className="text-2xl font-extrabold text-foreground">{product.price} BYN</div>
+            {product.pricePerMonth && <div className="text-xs text-muted-foreground">{product.pricePerMonth} BYN/мес</div>}
             {product.tariff && <div className="text-xs text-muted-foreground mt-0.5">{product.tariff}</div>}
           </div>
           <button

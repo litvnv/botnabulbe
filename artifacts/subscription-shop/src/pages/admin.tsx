@@ -363,7 +363,7 @@ function AdminPanel() {
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard label="Заказов" value={String(overviewOrders.length)} icon={ShoppingCart} />
-              <StatCard label="Выручка (выполнен.)" value={`${Math.round(overviewRevenue)} Br`} icon={TrendingUp} />
+              <StatCard label="Выручка (выполнен.)" value={`${Math.round(overviewRevenue)} BYN`} icon={TrendingUp} />
               <StatCard label="Выполнено" value={String(overviewDone)} icon={BarChart3} />
               <StatCard label="Отменено" value={String(overviewCancelled)} icon={Package} />
             </div>
@@ -402,7 +402,7 @@ function AdminPanel() {
                         <span className="text-muted-foreground">
                           {new Date(order.createdAt).toLocaleDateString("ru-RU")}
                         </span>
-                        <span className="font-semibold">{Math.round(Number(order.total))} Br</span>
+                        <span className="font-semibold">{Math.round(Number(order.total))} BYN</span>
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${statusColor(order.status)}`}>
                           {statusLabel(order.status)}
                         </span>
@@ -483,7 +483,7 @@ function AdminPanel() {
                     </datalist>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1">Цена (Br)</label>
+                    <label className="block text-sm font-medium mb-1">Цена (BYN)</label>
                     <input
                       type="number"
                       step="0.01"
@@ -493,7 +493,7 @@ function AdminPanel() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1">Цена за месяц (Br, необязательно)</label>
+                    <label className="block text-sm font-medium mb-1">Цена за месяц (BYN, необязательно)</label>
                     <input
                       type="number"
                       step="0.01"
@@ -579,7 +579,7 @@ function AdminPanel() {
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                           {TIER_LABELS[product.tier] ?? product.tier}
                         </td>
-                        <td className="px-4 py-3 text-right font-semibold">{product.price} Br</td>
+                        <td className="px-4 py-3 text-right font-semibold">{product.price} BYN</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
                             <button
@@ -678,7 +678,7 @@ function AdminPanel() {
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                           {new Date(order.createdAt).toLocaleDateString("ru-RU")}
                         </td>
-                        <td className="px-4 py-3 text-right font-semibold">{Math.round(Number(order.total))} Br</td>
+                        <td className="px-4 py-3 text-right font-semibold">{Math.round(Number(order.total))} BYN</td>
                         <td className="px-4 py-3 text-right">
                           <select
                             value={order.status}
