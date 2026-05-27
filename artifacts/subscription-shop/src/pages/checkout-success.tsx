@@ -20,7 +20,7 @@ export default function CheckoutSuccess() {
         </div>
         <h1 className="text-3xl font-extrabold text-foreground">Заказ оформлен!</h1>
         <p className="text-muted-foreground leading-relaxed">
-          Ваша подписка активирована. Проверьте почту — там уже ждут данные для доступа.
+          Ваш заказ оформлен. В ближайшее время мы с вами свяжемся.
           {orderId && <span className="block mt-1 font-medium text-foreground">Заказ #{orderId}</span>}
         </p>
         <div className="flex flex-col gap-3 pt-2">
