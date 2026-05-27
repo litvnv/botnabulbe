@@ -10,7 +10,7 @@ export function Logo() {
   return (
     <Link href="/">
       <span className="flex items-center gap-3 select-none cursor-pointer">
-        <img src="/logo.png" alt="Логотип SubAI.shop — Бот на Бульбе" className="h-12 w-auto object-contain" />
+        <img src="/logo.png" alt="Логотип SubAI.shop — Бот на Бульбе" className="h-16 w-auto object-contain" />
         <span className="font-extrabold text-3xl tracking-tight text-foreground leading-none">Бот на Бульбе</span>
       </span>
     </Link>
