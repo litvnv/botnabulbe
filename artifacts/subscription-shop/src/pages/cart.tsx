@@ -139,13 +139,13 @@ export default function Cart() {
                   {cart!.items.map((item) => (
                     <div key={item.productId} className="flex justify-between text-sm">
                       <span className="text-muted-foreground truncate mr-2">{item.product.name} x{item.quantity}</span>
-                      <span className="font-medium shrink-0">${item.subtotal.toFixed(2)}</span>
+                      <span className="font-medium shrink-0">{item.subtotal.toFixed(2)} Br</span>
                     </div>
                   ))}
                 </div>
                 <div className="border-t border-border pt-3 mb-6 flex justify-between font-bold text-lg">
                   <span>Итого</span>
-                  <span>${cart!.total.toFixed(2)}</span>
+                  <span>{cart!.total.toFixed(2)} Br</span>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3">

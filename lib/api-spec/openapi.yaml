@@ -299,7 +299,7 @@ components:
           type: number
         brand:
           type: string
-          description: "claude or chatgpt"
+          description: "claude or chatgpt or grok"
         tier:
           type: string
           description: "basic, pro, team"
@@ -311,6 +311,9 @@ components:
           type: boolean
         pricePerMonth:
           type: ["number", "null"]
+        tariff:
+          type: ["string", "null"]
+          description: "Custom subscription period label e.g. '1 месяц'"
 
     Cart:
       type: object
@@ -420,6 +423,8 @@ components:
           type: boolean
         pricePerMonth:
           type: ["number", "null"]
+        tariff:
+          type: ["string", "null"]
 
     StoreStats:
       type: object

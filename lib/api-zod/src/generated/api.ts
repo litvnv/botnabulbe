@@ -24,11 +24,12 @@ export const ListProductsResponseItem = zod.object({
   "name": zod.string(),
   "description": zod.string(),
   "price": zod.number(),
-  "brand": zod.string().describe('claude or chatgpt'),
+  "brand": zod.string().describe('claude or chatgpt or grok'),
   "tier": zod.string().describe('basic, pro, team'),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish().describe('Custom subscription period label e.g. \'1 месяц\'')
 })
 export const ListProductsResponse = zod.array(ListProductsResponseItem)
 
@@ -45,11 +46,12 @@ export const GetProductResponse = zod.object({
   "name": zod.string(),
   "description": zod.string(),
   "price": zod.number(),
-  "brand": zod.string().describe('claude or chatgpt'),
+  "brand": zod.string().describe('claude or chatgpt or grok'),
   "tier": zod.string().describe('basic, pro, team'),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish().describe('Custom subscription period label e.g. \'1 месяц\'')
 })
 
 
@@ -68,7 +70,8 @@ export const UpdateProductBody = zod.object({
   "tier": zod.string(),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish()
 })
 
 export const UpdateProductResponse = zod.object({
@@ -76,11 +79,12 @@ export const UpdateProductResponse = zod.object({
   "name": zod.string(),
   "description": zod.string(),
   "price": zod.number(),
-  "brand": zod.string().describe('claude or chatgpt'),
+  "brand": zod.string().describe('claude or chatgpt or grok'),
   "tier": zod.string().describe('basic, pro, team'),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish().describe('Custom subscription period label e.g. \'1 месяц\'')
 })
 
 
@@ -103,7 +107,8 @@ export const CreateProductBody = zod.object({
   "tier": zod.string(),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish()
 })
 
 
@@ -119,11 +124,12 @@ export const GetCartResponse = zod.object({
   "name": zod.string(),
   "description": zod.string(),
   "price": zod.number(),
-  "brand": zod.string().describe('claude or chatgpt'),
+  "brand": zod.string().describe('claude or chatgpt or grok'),
   "tier": zod.string().describe('basic, pro, team'),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish().describe('Custom subscription period label e.g. \'1 месяц\'')
 }),
   "subtotal": zod.number()
 })),
@@ -144,11 +150,12 @@ export const ClearCartResponse = zod.object({
   "name": zod.string(),
   "description": zod.string(),
   "price": zod.number(),
-  "brand": zod.string().describe('claude or chatgpt'),
+  "brand": zod.string().describe('claude or chatgpt or grok'),
   "tier": zod.string().describe('basic, pro, team'),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish().describe('Custom subscription period label e.g. \'1 месяц\'')
 }),
   "subtotal": zod.number()
 })),
@@ -174,11 +181,12 @@ export const AddToCartResponse = zod.object({
   "name": zod.string(),
   "description": zod.string(),
   "price": zod.number(),
-  "brand": zod.string().describe('claude or chatgpt'),
+  "brand": zod.string().describe('claude or chatgpt or grok'),
   "tier": zod.string().describe('basic, pro, team'),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish().describe('Custom subscription period label e.g. \'1 месяц\'')
 }),
   "subtotal": zod.number()
 })),
@@ -207,11 +215,12 @@ export const UpdateCartItemResponse = zod.object({
   "name": zod.string(),
   "description": zod.string(),
   "price": zod.number(),
-  "brand": zod.string().describe('claude or chatgpt'),
+  "brand": zod.string().describe('claude or chatgpt or grok'),
   "tier": zod.string().describe('basic, pro, team'),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish().describe('Custom subscription period label e.g. \'1 месяц\'')
 }),
   "subtotal": zod.number()
 })),
@@ -236,11 +245,12 @@ export const RemoveFromCartResponse = zod.object({
   "name": zod.string(),
   "description": zod.string(),
   "price": zod.number(),
-  "brand": zod.string().describe('claude or chatgpt'),
+  "brand": zod.string().describe('claude or chatgpt or grok'),
   "tier": zod.string().describe('basic, pro, team'),
   "features": zod.array(zod.string()),
   "popular": zod.boolean(),
-  "pricePerMonth": zod.number().nullish()
+  "pricePerMonth": zod.number().nullish(),
+  "tariff": zod.string().nullish().describe('Custom subscription period label e.g. \'1 месяц\'')
 }),
   "subtotal": zod.number()
 })),

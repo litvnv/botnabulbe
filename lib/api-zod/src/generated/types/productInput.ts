@@ -16,4 +16,6 @@ export interface ProductInput {
   popular: boolean;
   /** @nullable */
   pricePerMonth?: number | null;
+  /** @nullable */
+  tariff?: string | null;
 }

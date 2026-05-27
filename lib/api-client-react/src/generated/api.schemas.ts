@@ -14,7 +14,7 @@ export interface Product {
   name: string;
   description: string;
   price: number;
-  /** claude or chatgpt */
+  /** claude or chatgpt or grok */
   brand: string;
   /** basic, pro, team */
   tier: string;
@@ -22,6 +22,11 @@ export interface Product {
   popular: boolean;
   /** @nullable */
   pricePerMonth?: number | null;
+  /**
+     * Custom subscription period label e.g. '1 месяц'
+     * @nullable
+     */
+  tariff?: string | null;
 }
 
 export interface CartItem {
@@ -79,6 +84,8 @@ export interface ProductInput {
   popular: boolean;
   /** @nullable */
   pricePerMonth?: number | null;
+  /** @nullable */
+  tariff?: string | null;
 }
 
 export type StoreStatsPopularProductsItem = {

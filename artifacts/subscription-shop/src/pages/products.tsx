@@ -107,8 +107,9 @@ export default function Products() {
                     </ul>
                     <div className="pt-3 border-t border-border flex items-end justify-between gap-3">
                       <div>
-                        <div className="text-2xl font-extrabold">${product.price.toFixed(2)}</div>
-                        {product.pricePerMonth && <div className="text-xs text-muted-foreground">${product.pricePerMonth.toFixed(2)}/мес</div>}
+                        <div className="text-2xl font-extrabold">{product.price.toFixed(2)} Br</div>
+                        {product.pricePerMonth && <div className="text-xs text-muted-foreground">{product.pricePerMonth.toFixed(2)} Br/мес</div>}
+                        {product.tariff && <div className="text-xs text-muted-foreground mt-0.5">{product.tariff}</div>}
                       </div>
                       <button
                         onClick={() => handleAddToCart(product.id)}

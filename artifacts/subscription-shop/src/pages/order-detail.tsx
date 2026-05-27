@@ -61,15 +61,15 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
                   <div key={i} className="flex items-center justify-between py-2 border-b border-border last:border-0">
                     <div>
                       <div className="font-medium text-foreground">{item.productName}</div>
-                      <div className="text-sm text-muted-foreground">{item.quantity} шт. &times; ${item.price.toFixed(2)}</div>
+                      <div className="text-sm text-muted-foreground">{item.quantity} шт. &times; {item.price.toFixed(2)} Br</div>
                     </div>
-                    <div className="font-semibold">${(item.price * item.quantity).toFixed(2)}</div>
+                    <div className="font-semibold">{(item.price * item.quantity).toFixed(2)} Br</div>
                   </div>
                 ))}
               </div>
               <div className="mt-4 pt-3 border-t border-border flex justify-between font-bold text-lg">
                 <span>Итого</span>
-                <span>${Number(order.total).toFixed(2)}</span>
+                <span>{Number(order.total).toFixed(2)} Br</span>
               </div>
             </div>
 

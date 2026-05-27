@@ -48,7 +48,7 @@ export default function Orders() {
                     <span className="text-sm text-muted-foreground">
                       {(order.items as Array<{ productId: number; quantity: number; price: number; productName: string }>).length} поз.
                     </span>
-                    <span className="font-bold text-foreground">${Number(order.total).toFixed(2)}</span>
+                    <span className="font-bold text-foreground">{Number(order.total).toFixed(2)} Br</span>
                   </div>
                 </div>
               </Link>
