@@ -540,7 +540,7 @@ function AdminPanel() {
                     <tr className="border-b border-border bg-muted/50">
                       <th className="text-left px-4 py-3 font-semibold text-muted-foreground">#</th>
                       <th className="text-left px-4 py-3 font-semibold text-muted-foreground">Покупатель</th>
-                      <th className="text-left px-4 py-3 font-semibold text-muted-foreground hidden sm:table-cell">Email</th>
+                      <th className="text-left px-4 py-3 font-semibold text-muted-foreground hidden sm:table-cell">Контакт</th>
                       <th className="text-left px-4 py-3 font-semibold text-muted-foreground hidden md:table-cell">Дата</th>
                       <th className="text-right px-4 py-3 font-semibold text-muted-foreground">Итого</th>
                       <th className="text-right px-4 py-3 font-semibold text-muted-foreground">Статус</th>
@@ -551,7 +551,14 @@ function AdminPanel() {
                       <tr key={order.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                         <td className="px-4 py-3 font-medium text-muted-foreground">#{order.id}</td>
                         <td className="px-4 py-3 font-medium">{order.customerName}</td>
-                        <td className="px-4 py-3 text-muted-foreground hidden sm:table-cell">{order.customerEmail}</td>
+                        <td className="px-4 py-3 text-muted-foreground hidden sm:table-cell">
+                          <div className="space-y-0.5">
+                            {order.customerEmail && <div className="text-xs">{order.customerEmail}</div>}
+                            {order.customerPhone && <div className="text-xs">{order.customerPhone}</div>}
+                            {order.customerLogin && <div className="text-xs">{order.customerLogin}</div>}
+                            {!order.customerEmail && !order.customerPhone && !order.customerLogin && <span className="text-muted-foreground/50">—</span>}
+                          </div>
+                        </td>
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                           {new Date(order.createdAt).toLocaleDateString("ru-RU")}
                         </td>
