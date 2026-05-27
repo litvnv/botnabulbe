@@ -33,8 +33,8 @@ export default function Cart() {
   const queryClient = useQueryClient();
   const [, navigate] = useLocation();
 
-  const [form, setForm] = useState({ name: "", email: "" });
-  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
+  const [form, setForm] = useState({ name: "", email: "", phone: "", login: "" });
+  const [errors, setErrors] = useState<{ name?: string; contact?: string }>({});
   const [submitting, setSubmitting] = useState(false);
 
   function invalidateCart() {
@@ -52,7 +52,8 @@ export default function Cart() {
   function validate() {
     const errs: typeof errors = {};
     if (!form.name.trim()) errs.name = "Введите ваше имя";
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Введите корректный email";
+    const hasContact = form.email.trim() || form.phone.trim() || form.login.trim();
+    if (!hasContact) errs.contact = "Укажите хотя бы один способ связи";
     return errs;
   }
 
@@ -63,7 +64,14 @@ export default function Cart() {
     setErrors({});
     setSubmitting(true);
     createOrder.mutate(
-      { data: { customerName: form.name, customerEmail: form.email } },
+      {
+        data: {
+          customerName: form.name,
+          customerEmail: form.email.trim() || null,
+          customerPhone: form.phone.trim() || null,
+          customerLogin: form.login.trim() || null,
+        }
+      },
       {
         onSuccess: (order) => {
           queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
@@ -110,7 +118,7 @@ export default function Cart() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="font-semibold text-foreground truncate">{item.product.name}</div>
-                    <div className="text-sm text-muted-foreground">${item.product.price.toFixed(2)} за шт.</div>
+                    <div className="text-sm text-muted-foreground">{item.product.price.toFixed(2)} Br за шт.</div>
                   </div>
                   <div className="flex items-center gap-2">
                     <button onClick={() => handleQuantity(item.productId, item.quantity - 1)} className="w-7 h-7 rounded-md border border-border flex items-center justify-center hover:bg-muted transition-colors">
@@ -121,7 +129,7 @@ export default function Cart() {
                       <Plus size={12} />
                     </button>
                   </div>
-                  <div className="w-20 text-right font-semibold">${item.subtotal.toFixed(2)}</div>
+                  <div className="w-24 text-right font-semibold">{item.subtotal.toFixed(2)} Br</div>
                   <button onClick={() => handleRemove(item.productId)} className="text-muted-foreground hover:text-destructive transition-colors ml-1">
                     <Trash2 size={16} />
                   </button>
@@ -150,7 +158,7 @@ export default function Cart() {
 
                 <form onSubmit={handleSubmit} className="space-y-3">
                   <div>
-                    <label className="block text-sm font-medium mb-1">Ваше имя</label>
+                    <label className="block text-sm font-medium mb-1">Ваше имя <span className="text-destructive">*</span></label>
                     <input
                       type="text"
                       value={form.name}
@@ -160,6 +168,9 @@ export default function Cart() {
                     />
                     {errors.name && <p className="text-xs text-destructive mt-1">{errors.name}</p>}
                   </div>
+
+                  <p className="text-xs text-muted-foreground pt-1">Укажите хотя бы один способ связи <span className="text-destructive">*</span></p>
+
                   <div>
                     <label className="block text-sm font-medium mb-1">Email</label>
                     <input
@@ -169,8 +180,32 @@ export default function Cart() {
                       placeholder="ivan@example.com"
                       className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
-                    {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
                   </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Телефон (Telegram / Viber)</label>
+                    <input
+                      type="tel"
+                      value={form.phone}
+                      onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                      placeholder="+375 (29) 000-00-00"
+                      className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Логин (Telegram / Viber)</label>
+                    <input
+                      type="text"
+                      value={form.login}
+                      onChange={(e) => setForm((f) => ({ ...f, login: e.target.value }))}
+                      placeholder="@username"
+                      className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    />
+                  </div>
+
+                  {errors.contact && <p className="text-xs text-destructive">{errors.contact}</p>}
+
                   <button
                     type="submit"
                     disabled={submitting}

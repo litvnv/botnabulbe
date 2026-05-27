@@ -13,7 +13,12 @@ export interface Order {
   total: number;
   /** pending, paid, cancelled */
   status: string;
-  customerEmail: string;
+  /** @nullable */
+  customerEmail?: string | null;
+  /** @nullable */
+  customerPhone?: string | null;
+  /** @nullable */
+  customerLogin?: string | null;
   customerName: string;
   createdAt: string;
 }

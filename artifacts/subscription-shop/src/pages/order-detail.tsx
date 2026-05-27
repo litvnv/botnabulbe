@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 
 export default function OrderDetail({ params }: { params: { id: string } }) {
   const orderId = parseInt(params.id, 10);
-  const { data: order, isLoading } = useGetOrder(orderId, { query: { enabled: !!orderId } });
+  const { data: order, isLoading } = useGetOrder(orderId, { query: { enabled: !!orderId, queryKey: ["orders", orderId] } });
 
   return (
     <div className="min-h-screen bg-background">
@@ -41,10 +41,24 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
                   <div className="text-muted-foreground">Имя</div>
                   <div className="font-medium text-foreground">{order.customerName}</div>
                 </div>
-                <div>
-                  <div className="text-muted-foreground">Email</div>
-                  <div className="font-medium text-foreground">{order.customerEmail}</div>
-                </div>
+                {order.customerEmail && (
+                  <div>
+                    <div className="text-muted-foreground">Email</div>
+                    <div className="font-medium text-foreground">{order.customerEmail}</div>
+                  </div>
+                )}
+                {order.customerPhone && (
+                  <div>
+                    <div className="text-muted-foreground">Телефон</div>
+                    <div className="font-medium text-foreground">{order.customerPhone}</div>
+                  </div>
+                )}
+                {order.customerLogin && (
+                  <div>
+                    <div className="text-muted-foreground">Логин</div>
+                    <div className="font-medium text-foreground">{order.customerLogin}</div>
+                  </div>
+                )}
                 <div>
                   <div className="text-muted-foreground">Дата</div>
                   <div className="font-medium text-foreground">

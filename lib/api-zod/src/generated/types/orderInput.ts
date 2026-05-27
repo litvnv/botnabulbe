@@ -7,6 +7,11 @@
  */
 
 export interface OrderInput {
-  customerEmail: string;
   customerName: string;
+  /** @nullable */
+  customerEmail?: string | null;
+  /** @nullable */
+  customerPhone?: string | null;
+  /** @nullable */
+  customerLogin?: string | null;
 }

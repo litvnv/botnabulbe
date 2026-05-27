@@ -272,7 +272,9 @@ export const ListOrdersResponseItem = zod.object({
 })),
   "total": zod.number(),
   "status": zod.string().describe('pending, paid, cancelled'),
-  "customerEmail": zod.string(),
+  "customerEmail": zod.string().nullish(),
+  "customerPhone": zod.string().nullish(),
+  "customerLogin": zod.string().nullish(),
   "customerName": zod.string(),
   "createdAt": zod.string()
 })
@@ -283,8 +285,10 @@ export const ListOrdersResponse = zod.array(ListOrdersResponseItem)
  * @summary Place an order from cart
  */
 export const CreateOrderBody = zod.object({
-  "customerEmail": zod.string(),
-  "customerName": zod.string()
+  "customerName": zod.string(),
+  "customerEmail": zod.string().nullish(),
+  "customerPhone": zod.string().nullish(),
+  "customerLogin": zod.string().nullish()
 })
 
 
@@ -305,7 +309,9 @@ export const GetOrderResponse = zod.object({
 })),
   "total": zod.number(),
   "status": zod.string().describe('pending, paid, cancelled'),
-  "customerEmail": zod.string(),
+  "customerEmail": zod.string().nullish(),
+  "customerPhone": zod.string().nullish(),
+  "customerLogin": zod.string().nullish(),
   "customerName": zod.string(),
   "createdAt": zod.string()
 })

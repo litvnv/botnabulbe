@@ -68,7 +68,9 @@ router.post("/orders", async (req, res): Promise<void> => {
   const [order] = await db
     .insert(ordersTable)
     .values({
-      customerEmail: parsed.data.customerEmail,
+      customerEmail: parsed.data.customerEmail ?? null,
+      customerPhone: parsed.data.customerPhone ?? null,
+      customerLogin: parsed.data.customerLogin ?? null,
       customerName: parsed.data.customerName,
       total: total.toFixed(2),
       status: "paid",

@@ -15,6 +15,7 @@ type Product = {
   features: string[];
   popular: boolean;
   pricePerMonth: number | null;
+  tariff?: string | null;
 };
 
 const BRAND_LABELS: Record<string, string> = { claude: "Claude", chatgpt: "ChatGPT", grok: "Grok" };
