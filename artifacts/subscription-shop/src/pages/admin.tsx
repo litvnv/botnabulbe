@@ -13,7 +13,11 @@ import {
 import { SEO } from "@/components/SEO";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Trash2, Pencil, Plus, X, BarChart3, Package, ShoppingCart, TrendingUp, Lock } from "lucide-react";
+import { Trash2, Pencil, Plus, X, BarChart3, Package, ShoppingCart, TrendingUp, Lock, LineChart as LineChartIcon } from "lucide-react";
+import {
+  LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+} from "recharts";
 
 type Period = "today" | "week" | "month" | "all";
 
@@ -169,7 +173,7 @@ function AdminPanel() {
   const updateOrderStatus = useUpdateOrderStatus();
   const queryClient = useQueryClient();
 
-  const [tab, setTab] = useState<"overview" | "products" | "orders">("overview");
+  const [tab, setTab] = useState<"overview" | "products" | "orders" | "analytics">("overview");
   const [editId, setEditId] = useState<number | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [form, setForm] = useState<ProductForm>(emptyForm);
@@ -318,6 +322,7 @@ function AdminPanel() {
         <div className="flex gap-1 border-b border-border mb-8">
           {([
             { value: "overview", label: "Обзор", icon: BarChart3 },
+            { value: "analytics", label: "Аналитика", icon: LineChartIcon },
             { value: "products", label: "Товары", icon: Package },
             { value: "orders", label: "Заказы", icon: ShoppingCart },
           ] as const).map(({ value, label, icon: Icon }) => (
@@ -414,6 +419,124 @@ function AdminPanel() {
             )}
           </div>
         )}
+
+        {/* Analytics tab */}
+        {tab === "analytics" && (() => {
+          const allOrders = orders ?? [];
+          // Daily revenue for last 30 days
+          const today = new Date();
+          const days: { date: string; revenue: number; orders: number }[] = [];
+          for (let i = 29; i >= 0; i--) {
+            const d = new Date(today);
+            d.setDate(today.getDate() - i);
+            const key = d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" });
+            const dayOrders = allOrders.filter((o) => {
+              const od = new Date(o.createdAt);
+              return od.toDateString() === d.toDateString();
+            });
+            days.push({
+              date: key,
+              revenue: dayOrders.filter(o => o.status === "done").reduce((s, o) => s + Number(o.total), 0),
+              orders: dayOrders.length,
+            });
+          }
+          // Status breakdown
+          const statusData = [
+            { name: "Оформлен", value: allOrders.filter(o => o.status === "paid").length, color: "#10b981" },
+            { name: "Выполнен", value: allOrders.filter(o => o.status === "done").length, color: "#6366f1" },
+            { name: "Отменён", value: allOrders.filter(o => o.status === "cancelled").length, color: "#ef4444" },
+          ].filter(s => s.value > 0);
+          // Top products by revenue
+          const productRevMap = new Map<string, number>();
+          for (const order of allOrders.filter(o => o.status === "done")) {
+            for (const item of (order.items as Array<{ productName: string; price: number; quantity: number }>)) {
+              const cur = productRevMap.get(item.productName) ?? 0;
+              productRevMap.set(item.productName, cur + item.price * item.quantity);
+            }
+          }
+          const topProducts = Array.from(productRevMap.entries())
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 6)
+            .map(([name, revenue]) => ({ name: name.length > 14 ? name.slice(0, 14) + "…" : name, revenue: Math.round(revenue) }));
+
+          const totalRevenue = allOrders.filter(o => o.status === "done").reduce((s, o) => s + Number(o.total), 0);
+          const convRate = allOrders.length > 0 ? Math.round((allOrders.filter(o => o.status === "done").length / allOrders.length) * 100) : 0;
+          const avgOrder = allOrders.filter(o => o.status === "done").length > 0
+            ? Math.round(totalRevenue / allOrders.filter(o => o.status === "done").length)
+            : 0;
+
+          return (
+            <div className="space-y-6">
+              {/* KPI row */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  { label: "Всего заказов", value: String(allOrders.length), sub: "за всё время" },
+                  { label: "Общая выручка", value: `${Math.round(totalRevenue)} BYN`, sub: "выполненные заказы" },
+                  { label: "Средний чек", value: `${avgOrder} BYN`, sub: "по выполненным" },
+                  { label: "Конверсия", value: `${convRate}%`, sub: "заказов выполнено" },
+                ].map((kpi) => (
+                  <div key={kpi.label} className="rounded-xl border border-border bg-card p-5">
+                    <div className="text-xs text-muted-foreground mb-1">{kpi.label}</div>
+                    <div className="text-2xl font-extrabold text-foreground">{kpi.value}</div>
+                    <div className="text-xs text-muted-foreground mt-1">{kpi.sub}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Revenue chart */}
+              <div className="rounded-xl border border-border bg-card p-5">
+                <h2 className="font-bold text-foreground mb-1">Выручка и заказы</h2>
+                <p className="text-xs text-muted-foreground mb-4">Последние 30 дней</p>
+                <ResponsiveContainer width="100%" height={220}>
+                  <LineChart data={days} margin={{ top: 4, right: 16, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                    <XAxis dataKey="date" tick={{ fontSize: 11 }} interval={4} />
+                    <YAxis tick={{ fontSize: 11 }} />
+                    <Tooltip formatter={(v: number, name: string) => [name === "revenue" ? `${v} BYN` : v, name === "revenue" ? "Выручка" : "Заказов"]} />
+                    <Legend formatter={(v) => v === "revenue" ? "Выручка (BYN)" : "Заказов"} />
+                    <Line type="monotone" dataKey="revenue" stroke="#6366f1" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="orders" stroke="#10b981" strokeWidth={2} dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Top products */}
+                {topProducts.length > 0 && (
+                  <div className="rounded-xl border border-border bg-card p-5">
+                    <h2 className="font-bold text-foreground mb-1">Топ товаров</h2>
+                    <p className="text-xs text-muted-foreground mb-4">По выручке из выполненных заказов</p>
+                    <ResponsiveContainer width="100%" height={200}>
+                      <BarChart data={topProducts} layout="vertical" margin={{ left: 8, right: 16 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" horizontal={false} />
+                        <XAxis type="number" tick={{ fontSize: 11 }} unit=" BYN" />
+                        <YAxis type="category" dataKey="name" tick={{ fontSize: 11 }} width={90} />
+                        <Tooltip formatter={(v: number) => [`${v} BYN`, "Выручка"]} />
+                        <Bar dataKey="revenue" fill="#6366f1" radius={[0, 4, 4, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+
+                {/* Status pie */}
+                {statusData.length > 0 && (
+                  <div className="rounded-xl border border-border bg-card p-5">
+                    <h2 className="font-bold text-foreground mb-1">Статусы заказов</h2>
+                    <p className="text-xs text-muted-foreground mb-4">Распределение всех заказов</p>
+                    <ResponsiveContainer width="100%" height={200}>
+                      <PieChart>
+                        <Pie data={statusData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={75} label={({ name, percent }) => `${name} ${Math.round(percent * 100)}%`} labelLine={false}>
+                          {statusData.map((entry, i) => <Cell key={i} fill={entry.color} />)}
+                        </Pie>
+                        <Tooltip formatter={(v: number, name: string) => [v, name]} />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Products tab */}
         {tab === "products" && (
