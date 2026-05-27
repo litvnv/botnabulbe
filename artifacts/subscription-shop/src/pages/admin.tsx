@@ -269,7 +269,7 @@ function AdminPanel() {
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard label="Всего заказов" value={String(stats?.totalOrders ?? 0)} icon={ShoppingCart} />
-              <StatCard label="Выручка" value={`${(stats?.totalRevenue ?? 0).toFixed(2)} Br`} icon={TrendingUp} />
+              <StatCard label="Выручка" value={`${(stats?.totalRevenue ?? 0)} Br`} icon={TrendingUp} />
               <StatCard label="Заказов за неделю" value={String(stats?.recentOrders ?? 0)} icon={BarChart3} />
               <StatCard label="Всего товаров" value={String(products?.length ?? 0)} icon={Package} />
             </div>
@@ -307,7 +307,7 @@ function AdminPanel() {
                         <span className="text-muted-foreground">
                           {new Date(order.createdAt).toLocaleDateString("ru-RU")}
                         </span>
-                        <span className="font-semibold">{Number(order.total).toFixed(2)} Br</span>
+                        <span className="font-semibold">{Number(order.total)} Br</span>
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
                           {order.status === "paid" ? "Оплачен" : order.status}
                         </span>
@@ -484,7 +484,7 @@ function AdminPanel() {
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                           {TIER_LABELS[product.tier] ?? product.tier}
                         </td>
-                        <td className="px-4 py-3 text-right font-semibold">{product.price.toFixed(2)} Br</td>
+                        <td className="px-4 py-3 text-right font-semibold">{product.price} Br</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-2">
                             <button
@@ -555,7 +555,7 @@ function AdminPanel() {
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                           {new Date(order.createdAt).toLocaleDateString("ru-RU")}
                         </td>
-                        <td className="px-4 py-3 text-right font-semibold">${Number(order.total).toFixed(2)}</td>
+                        <td className="px-4 py-3 text-right font-semibold">{Math.round(Number(order.total))} Br</td>
                         <td className="px-4 py-3 text-right">
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
                             {order.status === "paid" ? "Оплачен" : order.status}
