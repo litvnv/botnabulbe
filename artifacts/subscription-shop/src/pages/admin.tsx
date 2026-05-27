@@ -170,9 +170,30 @@ function AdminPanel() {
   const [saving, setSaving] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<number | null>(null);
   const [orderPeriod, setOrderPeriod] = useState<Period>("all");
+  const [overviewPeriod, setOverviewPeriod] = useState<Period>("all");
   const [updatingStatus, setUpdatingStatus] = useState<number | null>(null);
 
   const filteredOrders = orders ? filterByPeriod(orders, orderPeriod) : [];
+
+  // Overview stats computed client-side
+  const overviewOrders = orders ? filterByPeriod(orders, overviewPeriod) : [];
+  const overviewRevenue = overviewOrders
+    .filter((o) => o.status === "done")
+    .reduce((sum, o) => sum + Number(o.total), 0);
+  const overviewDone = overviewOrders.filter((o) => o.status === "done").length;
+  const overviewCancelled = overviewOrders.filter((o) => o.status === "cancelled").length;
+  const overviewProductCounts: Map<number, { count: number; name: string }> = new Map();
+  for (const order of overviewOrders.filter((o) => o.status === "done")) {
+    for (const item of (order.items as Array<{ productId: number; quantity: number; price: number; productName: string }>)) {
+      const ex = overviewProductCounts.get(item.productId);
+      if (ex) { ex.count += item.quantity; }
+      else { overviewProductCounts.set(item.productId, { count: item.quantity, name: item.productName }); }
+    }
+  }
+  const overviewPopular = Array.from(overviewProductCounts.entries())
+    .sort((a, b) => b[1].count - a[1].count)
+    .slice(0, 3)
+    .map(([productId, data]) => ({ productId, productName: data.name, orderCount: data.count }));
 
   function invalidateProducts() {
     queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
@@ -312,18 +333,41 @@ function AdminPanel() {
         {/* Overview tab */}
         {tab === "overview" && (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard label="Всего заказов" value={String(stats?.totalOrders ?? 0)} icon={ShoppingCart} />
-              <StatCard label="Выручка" value={`${(stats?.totalRevenue ?? 0)} Br`} icon={TrendingUp} />
-              <StatCard label="Заказов за неделю" value={String(stats?.recentOrders ?? 0)} icon={BarChart3} />
-              <StatCard label="Всего товаров" value={String(products?.length ?? 0)} icon={Package} />
+            {/* Period filter */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-muted-foreground">
+                Статистика за: <span className="font-semibold text-foreground">{PERIOD_LABELS[overviewPeriod]}</span>
+              </p>
+              <div className="flex gap-1.5">
+                {(["today", "week", "month", "all"] as Period[]).map((p) => (
+                  <button
+                    key={p}
+                    onClick={() => setOverviewPeriod(p)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                      overviewPeriod === p
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-muted-foreground hover:bg-muted/70"
+                    }`}
+                  >
+                    {PERIOD_LABELS[p]}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {stats?.popularProducts && stats.popularProducts.length > 0 && (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <StatCard label="Заказов" value={String(overviewOrders.length)} icon={ShoppingCart} />
+              <StatCard label="Выручка (выполнен.)" value={`${Math.round(overviewRevenue)} Br`} icon={TrendingUp} />
+              <StatCard label="Выполнено" value={String(overviewDone)} icon={BarChart3} />
+              <StatCard label="Отменено" value={String(overviewCancelled)} icon={Package} />
+            </div>
+
+            {overviewPopular.length > 0 && (
               <div className="rounded-xl border border-border bg-card p-5">
-                <h2 className="font-bold text-foreground mb-4">Популярные товары</h2>
+                <h2 className="font-bold text-foreground mb-1">Популярные товары</h2>
+                <p className="text-xs text-muted-foreground mb-4">По выполненным заказам за период</p>
                 <div className="space-y-3">
-                  {stats.popularProducts.map((p, i) => (
+                  {overviewPopular.map((p, i) => (
                     <div key={p.productId} className="flex items-center gap-3">
                       <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground shrink-0">
                         {i + 1}
@@ -331,18 +375,18 @@ function AdminPanel() {
                       <div className="flex-1">
                         <div className="text-sm font-medium">{p.productName}</div>
                       </div>
-                      <div className="text-sm text-muted-foreground">{p.orderCount} заказов</div>
+                      <div className="text-sm text-muted-foreground">{p.orderCount} шт.</div>
                     </div>
                   ))}
                 </div>
               </div>
             )}
 
-            {orders && orders.length > 0 && (
+            {overviewOrders.length > 0 && (
               <div className="rounded-xl border border-border bg-card p-5">
                 <h2 className="font-bold text-foreground mb-4">Последние заказы</h2>
                 <div className="space-y-2">
-                  {orders.slice(0, 5).map((order) => (
+                  {overviewOrders.slice(0, 5).map((order) => (
                     <div key={order.id} className="flex items-center justify-between py-2 border-b border-border last:border-0 text-sm">
                       <div>
                         <span className="font-medium">#{order.id}</span>
@@ -352,9 +396,9 @@ function AdminPanel() {
                         <span className="text-muted-foreground">
                           {new Date(order.createdAt).toLocaleDateString("ru-RU")}
                         </span>
-                        <span className="font-semibold">{Number(order.total)} Br</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
-                          {order.status === "paid" ? "Оформлен заказ" : order.status}
+                        <span className="font-semibold">{Math.round(Number(order.total))} Br</span>
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${statusColor(order.status)}`}>
+                          {statusLabel(order.status)}
                         </span>
                       </div>
                     </div>
