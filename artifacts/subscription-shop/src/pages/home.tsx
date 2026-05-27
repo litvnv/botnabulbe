@@ -49,8 +49,8 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Бот на Бульбе",
-  "url": "https://subai.shop",
-  "logo": "https://subai.shop/logo.png",
+  "url": "https://botnabulbe.store",
+  "logo": "https://botnabulbe.store/logo.png",
   "description": "Магазин подписок на ИИ-инструменты: Claude, ChatGPT, Grok",
   "sameAs": []
 };
@@ -59,12 +59,12 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Бот на Бульбе",
-  "url": "https://subai.shop",
+  "url": "https://botnabulbe.store",
   "potentialAction": {
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://subai.shop/products"
+      "urlTemplate": "https://botnabulbe.store/products"
     },
     "query-input": "required name=search_term_string"
   }

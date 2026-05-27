@@ -70,7 +70,7 @@ export default function Products() {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "Планы подписки на ИИ",
-        "url": "https://subai.shop/products",
+        "url": "https://botnabulbe.store/products",
         "numberOfItems": products.length,
         "itemListElement": products.map((p, idx) => ({
           "@type": "ListItem",
@@ -98,8 +98,8 @@ export default function Products() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://subai.shop/" },
-      { "@type": "ListItem", "position": 2, "name": "Все планы", "item": "https://subai.shop/products" },
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://botnabulbe.store/" },
+      { "@type": "ListItem", "position": 2, "name": "Все планы", "item": "https://botnabulbe.store/products" },
     ],
   };
 

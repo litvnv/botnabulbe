@@ -12,9 +12,9 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://subai.shop/" },
-      { "@type": "ListItem", "position": 2, "name": "Мои заказы", "item": "https://subai.shop/orders" },
-      { "@type": "ListItem", "position": 3, "name": `Заказ #${orderId}`, "item": `https://subai.shop/orders/${orderId}` },
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://botnabulbe.store/" },
+      { "@type": "ListItem", "position": 2, "name": "Мои заказы", "item": "https://botnabulbe.store/orders" },
+      { "@type": "ListItem", "position": 3, "name": `Заказ #${orderId}`, "item": `https://botnabulbe.store/orders/${orderId}` },
     ],
   };
 

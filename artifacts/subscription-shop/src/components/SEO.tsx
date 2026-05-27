@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 
 const SITE_NAME = "Бот на Бульбе";
-const SITE_URL = "https://subai.shop";
+const SITE_URL = "https://botnabulbe.store";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
 
 interface SEOProps {

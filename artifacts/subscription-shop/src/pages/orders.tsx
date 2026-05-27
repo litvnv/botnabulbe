@@ -8,8 +8,8 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://subai.shop/" },
-    { "@type": "ListItem", "position": 2, "name": "Мои заказы", "item": "https://subai.shop/orders" },
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://botnabulbe.store/" },
+    { "@type": "ListItem", "position": 2, "name": "Мои заказы", "item": "https://botnabulbe.store/orders" },
   ],
 };
 
