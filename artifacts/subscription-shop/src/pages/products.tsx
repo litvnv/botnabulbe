@@ -4,11 +4,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingCart, Star, ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Header } from "@/components/Header";
+import { SEO } from "@/components/SEO";
+import { Helmet } from "react-helmet-async";
 
 type Filter = "all" | "claude" | "chatgpt" | "grok";
 
 function brandAccent(brand: string) {
-  if (brand === "claude") return { bar: "from-violet-500 to-violet-400", btn: "bg-violet-600 hover:bg-violet-700", ring: "border-violet-400 ring-violet-200", badge: "bg-violet-600", check: "bg-violet-100 text-violet-700", tag: "bg-violet-100 text-violet-700 border-violet-200" };
+  if (brand === "claude") return { bar: "from-violet-500 to-violet-400", btn: "bg-violet-600 hover:bg-violet-700", ring: "border-violet-400 ring-violet-200", badge: "bg-violet-600", check: "bg-emerald-100 text-emerald-700", tag: "bg-violet-100 text-violet-700 border-violet-200" };
   if (brand === "chatgpt") return { bar: "from-emerald-500 to-teal-400", btn: "bg-emerald-600 hover:bg-emerald-700", ring: "border-emerald-400 ring-emerald-200", badge: "bg-emerald-600", check: "bg-emerald-100 text-emerald-700", tag: "bg-emerald-100 text-emerald-700 border-emerald-200" };
   return { bar: "from-orange-500 to-amber-400", btn: "bg-orange-500 hover:bg-orange-600", ring: "border-orange-400 ring-orange-200", badge: "bg-orange-500", check: "bg-orange-100 text-orange-700", tag: "bg-orange-100 text-orange-700 border-orange-200" };
 }
@@ -43,24 +45,75 @@ export default function Products() {
     { value: "grok", label: "Grok", cls: "bg-orange-500 border-orange-500 text-white" },
   ];
 
+  const itemListJsonLd = products
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Планы подписки на ИИ",
+        "url": "https://subai.shop/products",
+        "numberOfItems": products.length,
+        "itemListElement": products.map((p, idx) => ({
+          "@type": "ListItem",
+          "position": idx + 1,
+          "item": {
+            "@type": "Product",
+            "name": p.name,
+            "description": p.description,
+            "brand": {
+              "@type": "Brand",
+              "name": BRAND_LABELS[p.brand] ?? p.brand,
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": p.price,
+              "priceCurrency": "BYR",
+              "availability": "https://schema.org/InStock",
+            },
+          },
+        })),
+      }
+    : null;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://subai.shop/" },
+      { "@type": "ListItem", "position": 2, "name": "Все планы", "item": "https://subai.shop/products" },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Все планы подписки на ИИ — Claude Pro, ChatGPT Plus"
+        description="Каталог подписок на ИИ-инструменты: Claude Pro, ChatGPT Plus, Grok и другие тарифы. Сравните планы и выберите лучший для своих задач на SubAI.shop."
+        canonical="/products"
+      />
+      <Helmet>
+        {itemListJsonLd && <script type="application/ld+json">{JSON.stringify(itemListJsonLd)}</script>}
+        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
+      </Helmet>
+
       <Header activePage="products" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
-          <Link href="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4">
-            <ArrowLeft size={14} /> Назад в магазин
-          </Link>
+          <nav aria-label="Хлебные крошки">
+            <Link href="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4">
+              <ArrowLeft size={14} aria-hidden="true" /> Назад в магазин
+            </Link>
+          </nav>
           <h1 className="text-3xl font-extrabold text-foreground">Все планы</h1>
           <p className="text-muted-foreground mt-1">Выберите ИИ-подписку под свои задачи</p>
         </div>
 
-        <div className="flex items-center gap-2 mb-8 flex-wrap">
+        <div className="flex items-center gap-2 mb-8 flex-wrap" role="group" aria-label="Фильтр по бренду">
           {filterOptions.map(({ value, label, cls }) => (
             <button
               key={value}
               onClick={() => setFilter(value)}
+              aria-pressed={filter === value}
               className={`px-4 py-1.5 rounded-full text-sm font-semibold border transition-all ${filter === value ? cls : "border-border text-muted-foreground hover:text-foreground hover:border-foreground"}`}
             >
               {label}
@@ -76,54 +129,57 @@ export default function Products() {
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 text-muted-foreground">Планы не найдены.</div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 list-none p-0">
             {filtered.map((product) => {
               const acc = brandAccent(product.brand);
               const justAdded = added[product.id] ?? false;
               return (
-                <div key={product.id} className={`relative flex flex-col rounded-2xl border bg-card overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 ${product.popular ? `${acc.ring} ring-1` : "border-border"}`}>
-                  {product.popular && (
-                    <div className={`absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide text-white ${acc.badge}`}>
-                      <Star size={10} /> Популярный
-                    </div>
-                  )}
-                  <div className={`h-1.5 w-full bg-gradient-to-r ${acc.bar}`} />
-                  <div className="p-5 flex flex-col flex-1 gap-4">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-2">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${acc.tag}`}>{BRAND_LABELS[product.brand] ?? product.brand}</span>
-                        <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">{TIER_LABELS[product.tier] ?? product.tier}</span>
+                <li key={product.id}>
+                  <article className={`relative flex flex-col rounded-2xl border bg-card overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 h-full ${product.popular ? `${acc.ring} ring-1` : "border-border"}`}>
+                    {product.popular && (
+                      <div className={`absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide text-white ${acc.badge}`}>
+                        <Star size={10} aria-hidden="true" /> Популярный
                       </div>
-                      <h3 className="font-bold text-lg text-card-foreground">{product.name}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>
-                    </div>
-                    <ul className="space-y-1.5 flex-1">
-                      {(product.features as string[]).map((feature, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm">
-                          <span className={`mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${acc.check}`}>✓</span>
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="pt-3 border-t border-border flex items-end justify-between gap-3">
-                      <div>
-                        <div className="text-2xl font-extrabold">{product.price} Br</div>
-                        {product.pricePerMonth && <div className="text-xs text-muted-foreground">{product.pricePerMonth} Br/мес</div>}
-                        {product.tariff && <div className="text-xs text-muted-foreground mt-0.5">{product.tariff}</div>}
+                    )}
+                    <div className={`h-1.5 w-full bg-gradient-to-r ${acc.bar}`} aria-hidden="true" />
+                    <div className="p-5 flex flex-col flex-1 gap-4">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-2">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${acc.tag}`}>{BRAND_LABELS[product.brand] ?? product.brand}</span>
+                          <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">{TIER_LABELS[product.tier] ?? product.tier}</span>
+                        </div>
+                        <h2 className="font-bold text-lg text-card-foreground">{product.name}</h2>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>
                       </div>
-                      <button
-                        onClick={() => handleAddToCart(product.id)}
-                        className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 ${justAdded ? "bg-green-500 scale-95" : acc.btn}`}
-                      >
-                        <ShoppingCart size={14} />
-                        {justAdded ? "Добавлено!" : "В корзину"}
-                      </button>
+                      <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
+                        {(product.features as string[]).map((feature, i) => (
+                          <li key={i} className="flex items-start gap-2 text-sm">
+                            <span className={`mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${acc.check}`} aria-hidden="true">✓</span>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="pt-3 border-t border-border flex items-end justify-between gap-3">
+                        <div>
+                          <div className="text-2xl font-extrabold">{product.price} Br</div>
+                          {product.pricePerMonth && <div className="text-xs text-muted-foreground">{product.pricePerMonth} Br/мес</div>}
+                          {product.tariff && <div className="text-xs text-muted-foreground mt-0.5">{product.tariff}</div>}
+                        </div>
+                        <button
+                          onClick={() => handleAddToCart(product.id)}
+                          aria-label={`Добавить ${product.name} в корзину`}
+                          className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 ${justAdded ? "bg-green-500 scale-95" : acc.btn}`}
+                        >
+                          <ShoppingCart size={14} aria-hidden="true" />
+                          {justAdded ? "Добавлено!" : "В корзину"}
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </article>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
       </main>
     </div>

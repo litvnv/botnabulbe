@@ -4,6 +4,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingCart, Zap, Star } from "lucide-react";
 import { useState } from "react";
 import { Header } from "@/components/Header";
+import { SEO } from "@/components/SEO";
+import { Helmet } from "react-helmet-async";
 
 type Product = {
   id: number;
@@ -44,6 +46,31 @@ function brandSubtitle(brand: string) {
   return "от xAI";
 }
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SubAI.shop",
+  "url": "https://subai.shop",
+  "logo": "https://subai.shop/logo.png",
+  "description": "Магазин подписок на ИИ-инструменты: Claude, ChatGPT, Grok",
+  "sameAs": []
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SubAI.shop",
+  "url": "https://subai.shop",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://subai.shop/products"
+    },
+    "query-input": "required name=search_term_string"
+  }
+};
+
 export default function Home() {
   const { data: products, isLoading } = useListProducts();
   const { data: cart } = useGetCart();
@@ -69,9 +96,19 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Купить Claude и ChatGPT подписку — SubAI.shop"
+        description="Покупайте подписки на Claude, ChatGPT и Grok по выгодным ценам. Официальные ИИ-планы — Basic, Pro, Team — с мгновенной доставкой на SubAI.shop."
+        canonical="/"
+      />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
+      </Helmet>
+
       <Header />
 
-      <section className="border-b border-border bg-gradient-to-br from-background via-violet-50/30 to-emerald-50/20">
+      <section aria-label="Главный баннер" className="border-b border-border bg-gradient-to-br from-background via-violet-50/30 to-emerald-50/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-6">
             <Zap size={12} className="text-amber-500" />
@@ -105,9 +142,9 @@ export default function Home() {
             if (!brandProducts.length) return null;
             const acc = brandAccent(brand);
             return (
-              <section key={brand}>
+              <section key={brand} aria-label={`Подписки ${BRAND_LABELS[brand]}`}>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${acc.icon}`}>
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${acc.icon}`} aria-hidden="true">
                     {brandInitial(brand)}
                   </div>
                   <h2 className="text-2xl font-bold text-foreground">{BRAND_LABELS[brand]}</h2>
@@ -145,13 +182,13 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
   const tierLabel: Record<string, string> = { basic: "Basic", pro: "Pro", team: "Team" };
 
   return (
-    <div className={`relative flex flex-col rounded-2xl border bg-card overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 ${product.popular ? `${acc.ring} ring-1` : "border-border"}`}>
+    <article className={`relative flex flex-col rounded-2xl border bg-card overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 ${product.popular ? `${acc.ring} ring-1` : "border-border"}`}>
       {product.popular && (
         <div className={`absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide text-white ${acc.badge}`}>
-          <Star size={10} /> Популярный
+          <Star size={10} aria-hidden="true" /> Популярный
         </div>
       )}
-      <div className={`h-1.5 w-full bg-gradient-to-r ${acc.bar}`} />
+      <div className={`h-1.5 w-full bg-gradient-to-r ${acc.bar}`} aria-hidden="true" />
       <div className="p-5 flex flex-col flex-1 gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
@@ -161,10 +198,10 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
           <h3 className="font-bold text-lg text-card-foreground leading-tight">{product.name}</h3>
           <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>
         </div>
-        <ul className="space-y-1.5 flex-1">
+        <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
           {product.features.map((feature, i) => (
             <li key={i} className="flex items-start gap-2 text-sm text-foreground">
-              <span className={`mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${acc.check}`}>✓</span>
+              <span className={`mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${acc.check}`} aria-hidden="true">✓</span>
               {feature}
             </li>
           ))}
@@ -177,13 +214,14 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
           </div>
           <button
             onClick={() => onAddToCart(product.id)}
+            aria-label={`Добавить ${product.name} в корзину`}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 ${justAdded ? "bg-green-500 scale-95" : acc.btn}`}
           >
-            <ShoppingCart size={14} />
+            <ShoppingCart size={14} aria-hidden="true" />
             {justAdded ? "Добавлено!" : "В корзину"}
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

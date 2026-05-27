@@ -1,5 +1,6 @@
 import { Link, useSearch } from "wouter";
 import { CheckCircle } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 export default function CheckoutSuccess() {
   const search = useSearch();
@@ -8,8 +9,13 @@ export default function CheckoutSuccess() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4">
-      <div className="max-w-md w-full text-center space-y-6">
-        <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto">
+      <SEO
+        title="Заказ оформлен"
+        description="Ваш заказ успешно оформлен на SubAI.shop. Подписка активирована — проверьте почту."
+        noindex={true}
+      />
+      <main className="max-w-md w-full text-center space-y-6">
+        <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto" aria-hidden="true">
           <CheckCircle size={44} className="text-green-600" />
         </div>
         <h1 className="text-3xl font-extrabold text-foreground">Заказ оформлен!</h1>
@@ -31,7 +37,7 @@ export default function CheckoutSuccess() {
             </button>
           </Link>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

@@ -10,6 +10,7 @@ import {
   getListProductsQueryKey,
   getListOrdersQueryKey,
 } from "@workspace/api-client-react";
+import { SEO } from "@/components/SEO";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Trash2, Pencil, Plus, X, BarChart3, Package, ShoppingCart, TrendingUp, Lock } from "lucide-react";
@@ -146,11 +147,16 @@ const TIER_LABELS: Record<string, string> = { basic: "Basic", pro: "Pro", team: 
 export default function Admin() {
   const [authed, setAuthed] = useState(() => sessionStorage.getItem(ADMIN_AUTH_KEY) === "1");
 
-  if (!authed) {
-    return <AdminLogin onSuccess={() => setAuthed(true)} />;
-  }
-
-  return <AdminPanel />;
+  return (
+    <>
+      <SEO
+        title="Административная панель"
+        description="Управление продуктами и заказами SubAI.shop."
+        noindex={true}
+      />
+      {!authed ? <AdminLogin onSuccess={() => setAuthed(true)} /> : <AdminPanel />}
+    </>
+  );
 }
 
 function AdminPanel() {
