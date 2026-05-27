@@ -6,7 +6,7 @@ import {
   GetOrderResponse,
   CreateOrderBody,
 } from "@workspace/api-zod";
-import { eq, desc, count, sql } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { cart } from "./cart";
 
 const router: IRouter = Router();
@@ -38,6 +38,56 @@ router.get("/orders/:id", async (req, res): Promise<void> => {
   }
 
   res.json(GetOrderResponse.parse(mapOrder(order)));
+});
+
+router.patch("/orders/:id/status", async (req, res): Promise<void> => {
+  const id = parseInt(req.params.id, 10);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+
+  const { status } = req.body as { status?: string };
+  const allowed = ["paid", "done", "cancelled"];
+  if (!status || !allowed.includes(status)) {
+    res.status(400).json({ error: "Invalid status" });
+    return;
+  }
+
+  const [order] = await db
+    .update(ordersTable)
+    .set({ status })
+    .where(eq(ordersTable.id, id))
+    .returning();
+
+  if (!order) { res.status(404).json({ error: "Order not found" }); return; }
+  res.json(GetOrderResponse.parse(mapOrder(order)));
+});
+
+// Telegram inline button handler: GET /orders/:id/set-status?status=done&token=xxx
+router.get("/orders/:id/set-status", async (req, res): Promise<void> => {
+  const id = parseInt(req.params.id, 10);
+  const { status, token } = req.query as { status?: string; token?: string };
+  const adminPassword = process.env.ADMIN_PASSWORD;
+
+  if (!adminPassword || token !== adminPassword) {
+    res.status(403).send("Forbidden");
+    return;
+  }
+
+  const allowed = ["paid", "done", "cancelled"];
+  if (!status || !allowed.includes(status)) {
+    res.status(400).send("Invalid status");
+    return;
+  }
+
+  const [order] = await db
+    .update(ordersTable)
+    .set({ status })
+    .where(eq(ordersTable.id, id))
+    .returning();
+
+  if (!order) { res.status(404).send("Not found"); return; }
+
+  const labels: Record<string, string> = { done: "✅ Выполнен", cancelled: "❌ Отменён", paid: "🔄 Оформлен" };
+  res.send(`<html><body style="font-family:sans-serif;text-align:center;padding:40px"><h2>${labels[status] ?? status}</h2><p>Заказ #${id} обновлён. Можно закрыть эту страницу.</p></body></html>`);
 });
 
 router.post("/orders", async (req, res): Promise<void> => {
@@ -84,6 +134,9 @@ router.post("/orders", async (req, res): Promise<void> => {
   // Send Telegram notification
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  const domain = process.env.REPLIT_DOMAINS?.split(",")[0];
+
   if (botToken && chatId) {
     const itemLines = items.map((i) => `• ${i.productName} × ${i.quantity} — ${i.price * i.quantity} Br`).join("\n");
     const contacts = [
@@ -101,10 +154,27 @@ router.post("/orders", async (req, res): Promise<void> => {
       ``,
       `💰 *Итого: ${total} Br*`,
     ].join("\n");
+
+    const payload: Record<string, unknown> = {
+      chat_id: chatId,
+      text,
+      parse_mode: "Markdown",
+    };
+
+    if (domain && adminPassword) {
+      const base = `https://${domain}/api/orders/${order.id}/set-status?token=${encodeURIComponent(adminPassword)}`;
+      payload.reply_markup = {
+        inline_keyboard: [[
+          { text: "✅ Выполнен", url: `${base}&status=done` },
+          { text: "❌ Отменён", url: `${base}&status=cancelled` },
+        ]],
+      };
+    }
+
     fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text, parse_mode: "Markdown" }),
+      body: JSON.stringify(payload),
     }).catch(() => {});
   }
 

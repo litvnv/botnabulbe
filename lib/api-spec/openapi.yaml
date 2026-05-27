@@ -262,6 +262,33 @@ paths:
         "404":
           description: Not found
 
+  /orders/{id}/status:
+    patch:
+      operationId: updateOrderStatus
+      tags: [orders]
+      summary: Update order status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOrderStatusBody"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Not found
+
   /stats:
     get:
       operationId: getStats
@@ -408,6 +435,14 @@ components:
           type: ["string", "null"]
         customerLogin:
           type: ["string", "null"]
+
+    UpdateOrderStatusBody:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          description: "paid, done, cancelled"
 
     ProductInput:
       type: object

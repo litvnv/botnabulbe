@@ -84,6 +84,11 @@ export interface OrderInput {
   customerLogin?: string | null;
 }
 
+export interface UpdateOrderStatusBody {
+  /** paid, done, cancelled */
+  status: string;
+}
+
 export interface ProductInput {
   name: string;
   description: string;

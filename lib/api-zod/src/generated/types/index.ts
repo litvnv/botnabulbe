@@ -18,3 +18,4 @@ export * from './product';
 export * from './productInput';
 export * from './storeStats';
 export * from './storeStatsPopularProductsItem';
+export * from './updateOrderStatusBody';

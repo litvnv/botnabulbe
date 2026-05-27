@@ -318,6 +318,35 @@ export const GetOrderResponse = zod.object({
 
 
 /**
+ * @summary Update order status
+ */
+export const UpdateOrderStatusParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateOrderStatusBody = zod.object({
+  "status": zod.string().describe('paid, done, cancelled')
+})
+
+export const UpdateOrderStatusResponse = zod.object({
+  "id": zod.number(),
+  "items": zod.array(zod.object({
+  "productId": zod.number(),
+  "quantity": zod.number(),
+  "price": zod.number(),
+  "productName": zod.string()
+})),
+  "total": zod.number(),
+  "status": zod.string().describe('pending, paid, cancelled'),
+  "customerEmail": zod.string().nullish(),
+  "customerPhone": zod.string().nullish(),
+  "customerLogin": zod.string().nullish(),
+  "customerName": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
  * @summary Get store statistics
  */
 export const GetStatsResponse = zod.object({

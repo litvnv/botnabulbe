@@ -6,11 +6,40 @@ import {
   useDeleteProduct,
   useUpdateProduct,
   useCreateProduct,
+  useUpdateOrderStatus,
   getListProductsQueryKey,
+  getListOrdersQueryKey,
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Trash2, Pencil, Plus, X, BarChart3, Package, ShoppingCart, TrendingUp, Lock } from "lucide-react";
+
+type Period = "today" | "week" | "month" | "all";
+
+function filterByPeriod<T extends { createdAt: string }>(items: T[], period: Period): T[] {
+  if (period === "all") return items;
+  const now = new Date();
+  const from = new Date(now);
+  if (period === "today") { from.setHours(0, 0, 0, 0); }
+  else if (period === "week") { from.setDate(now.getDate() - 7); }
+  else if (period === "month") { from.setMonth(now.getMonth() - 1); }
+  return items.filter((o) => new Date(o.createdAt) >= from);
+}
+
+const PERIOD_LABELS: Record<Period, string> = { today: "Сегодня", week: "Неделя", month: "Месяц", all: "Всё время" };
+
+const STATUS_OPTIONS = [
+  { value: "paid", label: "Оформлен заказ", color: "bg-green-100 text-green-700" },
+  { value: "done", label: "Выполнен", color: "bg-blue-100 text-blue-700" },
+  { value: "cancelled", label: "Отменён", color: "bg-red-100 text-red-700" },
+];
+
+function statusLabel(status: string) {
+  return STATUS_OPTIONS.find((s) => s.value === status)?.label ?? status;
+}
+function statusColor(status: string) {
+  return STATUS_OPTIONS.find((s) => s.value === status)?.color ?? "bg-muted text-muted-foreground";
+}
 
 const ADMIN_AUTH_KEY = "admin_auth";
 
@@ -131,6 +160,7 @@ function AdminPanel() {
   const deleteProduct = useDeleteProduct();
   const updateProduct = useUpdateProduct();
   const createProduct = useCreateProduct();
+  const updateOrderStatus = useUpdateOrderStatus();
   const queryClient = useQueryClient();
 
   const [tab, setTab] = useState<"overview" | "products" | "orders">("overview");
@@ -139,9 +169,24 @@ function AdminPanel() {
   const [form, setForm] = useState<ProductForm>(emptyForm);
   const [saving, setSaving] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<number | null>(null);
+  const [orderPeriod, setOrderPeriod] = useState<Period>("all");
+  const [updatingStatus, setUpdatingStatus] = useState<number | null>(null);
+
+  const filteredOrders = orders ? filterByPeriod(orders, orderPeriod) : [];
 
   function invalidateProducts() {
     queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
+  }
+
+  function handleStatusChange(orderId: number, status: string) {
+    setUpdatingStatus(orderId);
+    updateOrderStatus.mutate(
+      { id: orderId, data: { status } },
+      {
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: getListOrdersQueryKey() }),
+        onSettled: () => setUpdatingStatus(null),
+      }
+    );
   }
 
   function openEdit(product: { id: number; name: string; description: string; price: number; brand: string; tier: string; features: string[]; popular: boolean; pricePerMonth: number | null; tariff: string | null }) {
@@ -530,9 +575,30 @@ function AdminPanel() {
         {/* Orders tab */}
         {tab === "orders" && (
           <div>
-            <h2 className="font-bold text-xl text-foreground mb-4">Все заказы ({orders?.length ?? 0})</h2>
-            {!orders?.length ? (
-              <div className="text-center py-16 text-muted-foreground">Заказов пока нет</div>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 className="font-bold text-xl text-foreground">
+                Заказы ({filteredOrders.length}{orderPeriod !== "all" ? ` из ${orders?.length ?? 0}` : ""})
+              </h2>
+              <div className="flex gap-1.5">
+                {(["today", "week", "month", "all"] as Period[]).map((p) => (
+                  <button
+                    key={p}
+                    onClick={() => setOrderPeriod(p)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                      orderPeriod === p
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-muted-foreground hover:bg-muted/70"
+                    }`}
+                  >
+                    {PERIOD_LABELS[p]}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {!filteredOrders.length ? (
+              <div className="text-center py-16 text-muted-foreground">
+                {orders?.length ? "Нет заказов за выбранный период" : "Заказов пока нет"}
+              </div>
             ) : (
               <div className="rounded-xl border border-border overflow-hidden">
                 <table className="w-full text-sm">
@@ -547,7 +613,7 @@ function AdminPanel() {
                     </tr>
                   </thead>
                   <tbody>
-                    {orders.map((order) => (
+                    {filteredOrders.map((order) => (
                       <tr key={order.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                         <td className="px-4 py-3 font-medium text-muted-foreground">#{order.id}</td>
                         <td className="px-4 py-3 font-medium">{order.customerName}</td>
@@ -564,9 +630,16 @@ function AdminPanel() {
                         </td>
                         <td className="px-4 py-3 text-right font-semibold">{Math.round(Number(order.total))} Br</td>
                         <td className="px-4 py-3 text-right">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${order.status === "paid" ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"}`}>
-                            {order.status === "paid" ? "Оформлен заказ" : order.status}
-                          </span>
+                          <select
+                            value={order.status}
+                            disabled={updatingStatus === order.id}
+                            onChange={(e) => handleStatusChange(order.id, e.target.value)}
+                            className={`text-[11px] font-bold rounded-full px-2 py-1 border-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-60 ${statusColor(order.status)}`}
+                          >
+                            {STATUS_OPTIONS.map((s) => (
+                              <option key={s.value} value={s.value}>{s.label}</option>
+                            ))}
+                          </select>
                         </td>
                       </tr>
                     ))}
