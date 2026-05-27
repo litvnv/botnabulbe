@@ -11,7 +11,6 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Trash2, Plus, Minus, ShoppingCart } from "lucide-react";
 import { useState } from "react";
-import { Header } from "@/components/Header";
 import { SEO } from "@/components/SEO";
 import { trackEvent } from "@/lib/analytics";
 
@@ -107,7 +106,6 @@ export default function Cart() {
         noindex={true}
       />
 
-      <Header activePage="cart" />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <nav aria-label="Навигация">

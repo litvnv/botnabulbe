@@ -12,6 +12,7 @@ import CheckoutSuccess from "@/pages/checkout-success";
 import Admin from "@/pages/admin";
 import { useEffect } from "react";
 import { trackPageView } from "@/lib/analytics";
+import { Header } from "@/components/Header";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,20 +31,32 @@ function RouteTracker() {
   return null;
 }
 
+function AppHeader() {
+  const [location] = useLocation();
+  if (location === "/admin") return null;
+  const activePage =
+    location === "/products" ? "products" :
+    location === "/cart" ? "cart" :
+    location.startsWith("/orders") ? "orders" :
+    undefined;
+  return <Header activePage={activePage} />;
+}
+
 function Router() {
   return (
     <>
       <RouteTracker />
+      <AppHeader />
       <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/products" component={Products} />
-      <Route path="/cart" component={Cart} />
-      <Route path="/orders" component={Orders} />
-      <Route path="/orders/:id" component={OrderDetail} />
-      <Route path="/checkout/success" component={CheckoutSuccess} />
-      <Route path="/admin" component={Admin} />
-      <Route component={NotFound} />
-    </Switch>
+        <Route path="/" component={Home} />
+        <Route path="/products" component={Products} />
+        <Route path="/cart" component={Cart} />
+        <Route path="/orders" component={Orders} />
+        <Route path="/orders/:id" component={OrderDetail} />
+        <Route path="/checkout/success" component={CheckoutSuccess} />
+        <Route path="/admin" component={Admin} />
+        <Route component={NotFound} />
+      </Switch>
     </>
   );
 }

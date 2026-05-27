@@ -1,7 +1,6 @@
 import { Link } from "wouter";
 import { useListOrders } from "@workspace/api-client-react";
 import { ArrowLeft, Package } from "lucide-react";
-import { Header } from "@/components/Header";
 import { SEO } from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
 
@@ -29,7 +28,6 @@ export default function Orders() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </Helmet>
 
-      <Header activePage="orders" />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <nav aria-label="Хлебные крошки">

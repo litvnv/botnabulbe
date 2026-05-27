@@ -3,7 +3,6 @@ import { useListProducts, useGetCart, useAddToCart, getGetCartQueryKey } from "@
 import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingCart, Zap, Star } from "lucide-react";
 import { useState } from "react";
-import { Header } from "@/components/Header";
 import { SEO } from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
 
@@ -106,7 +105,6 @@ export default function Home() {
         <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
       </Helmet>
 
-      <Header />
 
       <section aria-label="Главный баннер" className="border-b border-border bg-gradient-to-br from-background via-violet-50/30 to-emerald-50/20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 text-center">

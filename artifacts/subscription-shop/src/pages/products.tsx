@@ -3,7 +3,6 @@ import { useListProducts, useGetCart, useAddToCart, getGetCartQueryKey } from "@
 import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingCart, Star, ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
-import { Header } from "@/components/Header";
 import { SEO } from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
 import { trackEvent } from "@/lib/analytics";
@@ -109,7 +108,6 @@ export default function Products() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </Helmet>
 
-      <Header activePage="products" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
