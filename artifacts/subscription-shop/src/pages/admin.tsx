@@ -374,15 +374,18 @@ function AdminPanel() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1">Тариф</label>
-                    <select
+                    <input
+                      list="tier-options"
                       value={form.tier}
                       onChange={(e) => setForm((f) => ({ ...f, tier: e.target.value }))}
+                      placeholder="Basic, Pro, Team или свой вариант"
                       className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-                    >
-                      <option value="basic">Basic</option>
-                      <option value="pro">Pro</option>
-                      <option value="team">Team</option>
-                    </select>
+                    />
+                    <datalist id="tier-options">
+                      <option value="basic" />
+                      <option value="pro" />
+                      <option value="team" />
+                    </datalist>
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1">Цена (Br)</label>
