@@ -2,10 +2,11 @@ import { Link } from "wouter";
 import { useListProducts, useGetCart, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingCart, Star, ArrowLeft } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Header } from "@/components/Header";
 import { SEO } from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
+import { trackEvent } from "@/lib/analytics";
 
 type Filter = "all" | "claude" | "chatgpt" | "grok";
 
@@ -26,12 +27,25 @@ export default function Products() {
   const [added, setAdded] = useState<Record<number, boolean>>({});
   const [filter, setFilter] = useState<Filter>("all");
 
+  useEffect(() => {
+    if (products && products.length > 0) {
+      trackEvent("view_catalog", { item_count: products.length });
+    }
+  }, [products]);
+
   function handleAddToCart(productId: number) {
+    const product = products?.find((p) => p.id === productId);
     addToCart.mutate({ data: { productId, quantity: 1 } }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
         setAdded((prev) => ({ ...prev, [productId]: true }));
         setTimeout(() => setAdded((prev) => ({ ...prev, [productId]: false })), 1500);
+        trackEvent("add_to_cart", {
+          product_id: productId,
+          product_name: product?.name,
+          brand: product?.brand,
+          price: product?.price,
+        });
       },
     });
   }

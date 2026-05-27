@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,6 +10,8 @@ import Orders from "@/pages/orders";
 import OrderDetail from "@/pages/order-detail";
 import CheckoutSuccess from "@/pages/checkout-success";
 import Admin from "@/pages/admin";
+import { useEffect } from "react";
+import { trackPageView } from "@/lib/analytics";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,9 +22,19 @@ const queryClient = new QueryClient({
   },
 });
 
+function RouteTracker() {
+  const [location] = useLocation();
+  useEffect(() => {
+    trackPageView(location);
+  }, [location]);
+  return null;
+}
+
 function Router() {
   return (
-    <Switch>
+    <>
+      <RouteTracker />
+      <Switch>
       <Route path="/" component={Home} />
       <Route path="/products" component={Products} />
       <Route path="/cart" component={Cart} />
@@ -32,6 +44,7 @@ function Router() {
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
+    </>
   );
 }
 

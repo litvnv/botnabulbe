@@ -13,6 +13,7 @@ import { ArrowLeft, Trash2, Plus, Minus, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import { Header } from "@/components/Header";
 import { SEO } from "@/components/SEO";
+import { trackEvent } from "@/lib/analytics";
 
 function brandColor(brand: string) {
   if (brand === "claude") return "bg-violet-100 text-violet-700";
@@ -77,6 +78,17 @@ export default function Cart() {
         onSuccess: (order) => {
           queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
           queryClient.invalidateQueries({ queryKey: getListOrdersQueryKey() });
+          trackEvent("purchase", {
+            order_id: order.id,
+            value: cart?.total,
+            items: cart?.items?.map((item) => ({
+              product_id: item.productId,
+              product_name: item.product.name,
+              brand: item.product.brand,
+              price: item.product.price,
+              quantity: item.quantity,
+            })),
+          });
           navigate(`/checkout/success?orderId=${order.id}`);
         },
         onSettled: () => setSubmitting(false),

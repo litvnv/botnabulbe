@@ -38,3 +38,5 @@ channel = "stable-25_05"
 
 [userenv.shared]
 ADMIN_PASSWORD = "Pingvin1504"
+VITE_YM_ID = ""
+VITE_GA_ID = ""
