@@ -132,6 +132,28 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Популярные подписки */}
+      {!isLoading && (products?.some((p) => p.popular)) && (
+        <section aria-label="Популярные подписки" className="border-b border-border bg-muted/30">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+            <div className="flex items-center gap-2 mb-6">
+              <Star size={18} className="text-amber-500 fill-amber-400" />
+              <h2 className="text-2xl font-bold text-foreground">Популярные подписки</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {products!.filter((p) => p.popular).map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product as Product}
+                  onAddToCart={handleAddToCart}
+                  justAdded={added[product.id] ?? false}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-14">
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
