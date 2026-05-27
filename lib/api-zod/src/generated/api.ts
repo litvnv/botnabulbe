@@ -318,6 +318,14 @@ export const GetOrderResponse = zod.object({
 
 
 /**
+ * @summary Delete an order
+ */
+export const DeleteOrderParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
  * @summary Update order status
  */
 export const UpdateOrderStatusParams = zod.object({

@@ -7,6 +7,7 @@ import {
   useUpdateProduct,
   useCreateProduct,
   useUpdateOrderStatus,
+  useDeleteOrder,
   getListProductsQueryKey,
   getListOrdersQueryKey,
 } from "@workspace/api-client-react";
@@ -182,6 +183,8 @@ function AdminPanel() {
   const [orderPeriod, setOrderPeriod] = useState<Period>("all");
   const [overviewPeriod, setOverviewPeriod] = useState<Period>("all");
   const [updatingStatus, setUpdatingStatus] = useState<number | null>(null);
+  const [deleteOrderConfirm, setDeleteOrderConfirm] = useState<number | null>(null);
+  const deleteOrder = useDeleteOrder();
 
   const filteredOrders = orders ? filterByPeriod(orders, orderPeriod) : [];
 
@@ -207,6 +210,19 @@ function AdminPanel() {
 
   function invalidateProducts() {
     queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
+  }
+
+  function handleDeleteOrder(id: number) {
+    deleteOrder.mutate(
+      { id },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: getListOrdersQueryKey() });
+          setDeleteOrderConfirm(null);
+        },
+        onError: () => setDeleteOrderConfirm(null),
+      }
+    );
   }
 
   function handleStatusChange(orderId: number, status: string) {
@@ -783,6 +799,7 @@ function AdminPanel() {
                       <th className="text-left px-4 py-3 font-semibold text-muted-foreground hidden md:table-cell">Дата</th>
                       <th className="text-right px-4 py-3 font-semibold text-muted-foreground">Итого</th>
                       <th className="text-right px-4 py-3 font-semibold text-muted-foreground">Статус</th>
+                      <th className="px-4 py-3" />
                     </tr>
                   </thead>
                   <tbody>
@@ -813,6 +830,34 @@ function AdminPanel() {
                               <option key={s.value} value={s.value}>{s.label}</option>
                             ))}
                           </select>
+                        </td>
+                        <td className="px-4 py-3">
+                          {deleteOrderConfirm === order.id ? (
+                            <div className="flex items-center gap-1 justify-end">
+                              <button
+                                onClick={() => handleDeleteOrder(order.id)}
+                                className="px-2 py-1 rounded-md bg-destructive text-destructive-foreground text-xs font-semibold"
+                              >
+                                Удалить
+                              </button>
+                              <button
+                                onClick={() => setDeleteOrderConfirm(null)}
+                                className="px-2 py-1 rounded-md border border-border text-xs"
+                              >
+                                Отмена
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="flex justify-end">
+                              <button
+                                onClick={() => setDeleteOrderConfirm(order.id)}
+                                className="p-1.5 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-destructive"
+                                title="Удалить заказ"
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
+                          )}
                         </td>
                       </tr>
                     ))}

@@ -261,6 +261,21 @@ paths:
                 $ref: "#/components/schemas/Order"
         "404":
           description: Not found
+    delete:
+      operationId: deleteOrder
+      tags: [orders]
+      summary: Delete an order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
 
   /orders/{id}/status:
     patch:

@@ -90,6 +90,16 @@ router.get("/orders/:id/set-status", async (req, res): Promise<void> => {
   res.send(`<html><body style="font-family:sans-serif;text-align:center;padding:40px"><h2>${labels[status] ?? status}</h2><p>Заказ #${id} обновлён. Можно закрыть эту страницу.</p></body></html>`);
 });
 
+router.delete("/orders/:id", async (req, res): Promise<void> => {
+  const id = parseInt(req.params.id, 10);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+
+  const [deleted] = await db.delete(ordersTable).where(eq(ordersTable.id, id)).returning();
+  if (!deleted) { res.status(404).json({ error: "Order not found" }); return; }
+
+  res.status(204).end();
+});
+
 router.post("/orders", async (req, res): Promise<void> => {
   const parsed = CreateOrderBody.safeParse(req.body);
   if (!parsed.success) {
