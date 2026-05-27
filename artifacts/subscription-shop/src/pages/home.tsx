@@ -91,7 +91,10 @@ export default function Home() {
   }
 
   const brands = ["claude", "chatgpt", "grok"];
-  const byBrand = (brand: string) => products?.filter((p) => p.brand === brand) ?? [];
+  const byBrand = (brand: string) =>
+    (products?.filter((p) => p.brand === brand) ?? [])
+      .slice()
+      .sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0));
 
   return (
     <div className="min-h-screen bg-background">
