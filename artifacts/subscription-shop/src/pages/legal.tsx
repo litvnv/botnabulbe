@@ -36,7 +36,7 @@ const INFO = {
   name: "Самозанятый Лихторович Роман Александрович",
   unp: "KE9125063",
   address: "г. Минск, ул. Никифорова д. 23",
-  phone: "+375 33 357-33-10",
+  phone: "+375 25 913-09-22",
   telegram: "@bot_na_bulbe",
   site: "botnabulbe.store",
   email: "bot@botnabulbe.store",

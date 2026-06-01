@@ -34,11 +34,11 @@ export function Header({ activePage }: HeaderProps) {
         </nav>
         <div className="flex items-center gap-2 ml-auto">
           <a
-            href="tel:+375333573310"
+            href="tel:+375259130922"
             className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             <Phone size={14} />
-            +375 33 357-33-10
+            +375 25 913-09-22
           </a>
           <a
             href="https://t.me/bot_na_bulbe"

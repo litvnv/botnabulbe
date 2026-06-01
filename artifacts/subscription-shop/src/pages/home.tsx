@@ -202,7 +202,7 @@ export default function Home() {
               <p>Ваш надёжный источник ИИ-подписок</p>
               <p>Режим работы: 10:00 — 20:00</p>
               <div className="flex flex-col gap-1 mt-1">
-                <a href="tel:+375333573310" className="hover:text-foreground transition-colors">+375 33 357-33-10</a>
+                <a href="tel:+375259130922" className="hover:text-foreground transition-colors">+375 25 913-09-22</a>
                 <a href="https://t.me/bot_na_bulbe" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Telegram: @bot_na_bulbe</a>
               </div>
             </div>
