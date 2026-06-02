@@ -173,38 +173,38 @@ export default function Home() {
 
       {/* Как это работает */}
       <section aria-label="Как это работает" className="border-b border-border bg-background">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-          <h2 className="text-xl font-bold text-foreground mb-8">Как это работает?</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+          <h2 className="text-base font-bold text-foreground mb-4">Как это работает?</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             {[
-              { n: "1", title: "Выберите подписку", text: "Выберите план на нейросеть ChatGPT, Claude или Grok и оформите заказ на сайте." },
-              { n: "2", title: "Отправьте данные аккаунта", text: "После оформления заказа мы с вами свяжемся и отправим инструкцию." },
-              { n: "3", title: "Мы активируем подписку", text: "Вручную подключим выбранный тариф к вашему аккаунту и проверим, что всё работает корректно." },
-              { n: "4", title: "Начинайте пользоваться", text: "После активации вы получите уведомление и сможете пользоваться всеми возможностями подписки." },
+              { n: "1", title: "Выберите подписку", text: "Выберите план и оформите заказ на сайте." },
+              { n: "2", title: "Отправьте данные аккаунта", text: "Мы свяжемся и отправим инструкцию." },
+              { n: "3", title: "Мы активируем подписку", text: "Вручную подключим тариф к вашему аккаунту." },
+              { n: "4", title: "Начинайте пользоваться", text: "Получите уведомление и пользуйтесь подпиской." },
             ].map((step, i, arr) => (
-              <div key={step.n} className="relative flex flex-col gap-3">
+              <div key={step.n} className="relative flex items-start gap-3">
                 {i < arr.length - 1 && (
-                  <div className="hidden lg:block absolute top-5 left-[calc(100%+8px)] w-[calc(100%-16px)] h-px border-t-2 border-dashed border-border z-0" />
+                  <div className="hidden lg:block absolute top-3.5 left-[calc(100%+8px)] w-[calc(100%-16px)] h-px border-t-2 border-dashed border-border z-0" />
                 )}
-                <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-sm shrink-0 z-10">
+                <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-xs shrink-0 z-10">
                   {step.n}
                 </div>
                 <div>
-                  <div className="font-bold text-sm text-foreground mb-1">{step.title}</div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.text}</p>
+                  <div className="font-semibold text-xs text-foreground mb-0.5">{step.title}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{step.text}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-wrap gap-2">
             {[
-              { icon: "⚡", text: "Обычно активация занимает от 5 до 10 минут." },
-              { icon: "🔒", text: "Ваши данные используются только для подключения подписки и не передаются третьим лицам." },
-              { icon: "💬", text: "Если возникнут вопросы, поддержка всегда доступна в Telegram." },
+              { icon: "⚡", text: "Активация от 5 до 10 минут" },
+              { icon: "🔒", text: "Данные не передаются третьим лицам" },
+              { icon: "💬", text: "Поддержка в Telegram 24/7" },
             ].map((note) => (
-              <div key={note.icon} className="flex items-start gap-2 px-4 py-3 rounded-xl bg-muted/50 border border-border flex-1">
-                <span className="text-base shrink-0">{note.icon}</span>
-                <span className="text-sm text-muted-foreground">{note.text}</span>
+              <div key={note.icon} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted/50 border border-border text-xs text-muted-foreground">
+                <span>{note.icon}</span>
+                <span>{note.text}</span>
               </div>
             ))}
           </div>
