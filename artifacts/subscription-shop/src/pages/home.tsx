@@ -133,9 +133,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
-            Моментальная активация за 5 минут.
-          </p>
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href="/products">
               <button className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
