@@ -114,7 +114,7 @@ export default function Home() {
           </h1>
           <div className="flex flex-wrap justify-center gap-2 mb-4">
             {[
-              { icon: "⭐", text: "Более 500 активированных подписок" },
+              { icon: "⭐", text: "500+ успешно активированных подписок" },
               { icon: "⚡", text: "Доступ за 5 минут" },
               { icon: "🔒", text: "Гарантия замены при проблемах" },
               { icon: "💬", text: "Поддержка в Telegram 24/7" },
