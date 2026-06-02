@@ -170,7 +170,7 @@ export default function Products() {
           </div>
         ) : !selectedBrand ? (
           /* ── Шаг 1: выбор бренда ── */
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {BRANDS.filter((b) => (products?.some((p) => p.brand === b))).map((brand) => {
               const acc = brandAccent(brand);
               const count = brandPlans(brand).length;
@@ -178,63 +178,71 @@ export default function Products() {
                 <button
                   key={brand}
                   onClick={() => setSelectedBrand(brand)}
-                  className={`group flex flex-col items-start gap-3 p-5 rounded-2xl border-2 bg-card hover:shadow-lg transition-all duration-200 text-left ${acc.card}`}
+                  className={`group flex items-center gap-3 p-3 rounded-xl border-2 bg-card hover:shadow-md transition-all duration-200 text-left ${acc.card}`}
                 >
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-lg ${acc.icon}`}>
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm shrink-0 ${acc.icon}`}>
                     {brandInitial(brand)}
                   </div>
-                  <div className="flex-1">
-                    <div className="font-extrabold text-lg text-foreground">{BRAND_LABELS[brand]}</div>
-                    <div className="text-xs text-muted-foreground mt-0.5">{BRAND_SUBTITLES[brand]}</div>
-                    <div className="text-xs text-muted-foreground mt-1">{count} {count === 1 ? "план" : count < 5 ? "плана" : "планов"}</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-bold text-sm text-foreground">{BRAND_LABELS[brand]}</div>
+                    <div className="text-xs text-muted-foreground">{count} {count === 1 ? "план" : count < 5 ? "плана" : "планов"}</div>
                   </div>
-                  <ChevronRight size={18} className="self-end text-muted-foreground group-hover:text-foreground transition-colors" />
+                  <ChevronRight size={16} className="shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" />
                 </button>
               );
             })}
           </div>
         ) : (
-          /* ── Шаг 2: выбор плана ── */
-          <div className="space-y-3">
+          /* ── Шаг 2: карточки планов ── */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {brandPlans(selectedBrand).length === 0 ? (
-              <p className="text-muted-foreground py-10 text-center">Нет доступных планов.</p>
+              <p className="col-span-3 text-muted-foreground py-10 text-center">Нет доступных планов.</p>
             ) : (
               brandPlans(selectedBrand).map((product) => {
                 const acc = brandAccent(product.brand);
                 const isPending = pending === product.id;
                 return (
-                  <div
+                  <article
                     key={product.id}
-                    className={`relative flex items-center justify-between gap-4 p-5 rounded-2xl border-2 bg-card hover:shadow-md transition-all duration-200 ${product.popular ? `${acc.card} ring-1 ${acc.ring}` : acc.card}`}
+                    className={`relative flex flex-col rounded-2xl border-2 bg-card overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ${product.popular ? `${acc.card} ring-1 ${acc.ring}` : acc.card}`}
                   >
                     {product.popular && (
                       <span className={`absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wide text-white px-2 py-0.5 rounded-full ${acc.popular}`}>
-                        Популярный
+                        ★ Популярный
                       </span>
                     )}
-                    <div className="flex-1 min-w-0 pr-20">
-                      <div className="font-bold text-lg text-foreground">{product.name}</div>
-                      {product.description && (
-                        <div className="text-sm text-muted-foreground mt-0.5 line-clamp-1">{product.description}</div>
+                    <div className={`h-1.5 w-full ${acc.bar}`} />
+                    <div className="p-5 flex flex-col flex-1 gap-4">
+                      <div className="space-y-1">
+                        <h2 className="font-bold text-lg text-card-foreground pr-16">{product.name}</h2>
+                        {product.description && <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>}
+                      </div>
+                      {(product.features as string[]).length > 0 && (
+                        <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
+                          {(product.features as string[]).map((feature, i) => (
+                            <li key={i} className="flex items-start gap-2 text-sm">
+                              <span className={`mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${acc.icon}`} aria-hidden="true">✓</span>
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
                       )}
-                      {product.tariff && (
-                        <div className="text-xs text-muted-foreground mt-0.5">{product.tariff}</div>
-                      )}
+                      <div className="pt-3 border-t border-border flex items-end justify-between gap-3">
+                        <div>
+                          <div className="text-2xl font-extrabold">{product.price} BYN</div>
+                          {product.pricePerMonth && <div className="text-xs text-muted-foreground">{product.pricePerMonth} BYN/мес</div>}
+                          {product.tariff && <div className="text-xs text-muted-foreground mt-0.5">{product.tariff}</div>}
+                        </div>
+                        <button
+                          onClick={() => handleSelect(product.id)}
+                          disabled={isPending}
+                          className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 disabled:opacity-60 ${acc.btn}`}
+                        >
+                          {isPending ? "..." : "Подключить"}
+                        </button>
+                      </div>
                     </div>
-                    <div className="flex flex-col items-end gap-2 shrink-0">
-                      <div className="text-xl font-extrabold text-foreground whitespace-nowrap">{product.price} BYN</div>
-                      {product.pricePerMonth && (
-                        <div className="text-xs text-muted-foreground">{product.pricePerMonth} BYN/мес</div>
-                      )}
-                      <button
-                        onClick={() => handleSelect(product.id)}
-                        disabled={isPending}
-                        className={`px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 disabled:opacity-60 ${acc.btn}`}
-                      >
-                        {isPending ? "..." : "Подключить"}
-                      </button>
-                    </div>
-                  </div>
+                  </article>
                 );
               })
             )}
