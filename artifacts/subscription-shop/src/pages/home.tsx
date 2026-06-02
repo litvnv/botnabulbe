@@ -171,6 +171,9 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="text-xs text-muted-foreground mb-3">
+            🔒 Подписка подключается на ваш личный аккаунт. Все ваши чаты, настройки и история сохраняются.
+          </p>
           <div className="flex flex-wrap gap-2">
             {[
               { icon: "⚡", text: "Активация от 5 до 10 минут" },
