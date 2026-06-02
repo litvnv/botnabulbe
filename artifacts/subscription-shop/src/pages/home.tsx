@@ -148,6 +148,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Почему выбирают нас */}
+      <section aria-label="Почему выбирают нас" className="border-b border-border bg-background">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+          <h2 className="text-xl font-bold text-foreground mb-5">Почему выбирают нас?</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {[
+              "Активация на ваш личный аккаунт",
+              "Не нужен зарубежный способ оплаты",
+              "Быстрая ручная активация",
+              "Помощь при возникновении любых проблем",
+              "Гарантия работоспособности подписки",
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-3 px-4 py-3 rounded-xl border border-border bg-muted/40">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
+                  <svg className="w-3 h-3 text-emerald-600" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2 6l3 3 5-5" />
+                  </svg>
+                </span>
+                <span className="text-sm font-medium text-foreground">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Популярные подписки */}
       {!isLoading && (products?.some((p) => p.popular)) && (
         <section aria-label="Популярные подписки" className="border-b border-border bg-muted/30">
