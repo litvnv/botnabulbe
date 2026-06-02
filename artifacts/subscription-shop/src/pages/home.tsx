@@ -135,7 +135,7 @@ export default function Home() {
           </div>
 
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
-            Покупайте подписки на <strong className="text-foreground">ChatGPT</strong>, <strong className="text-foreground">Claude</strong> и <strong className="text-foreground">Grok</strong> безопасно и быстро — без зарубежной карты и посредников.
+            Покупайте подписки на <strong className="text-foreground">ChatGPT</strong>, <strong className="text-foreground">Claude</strong> и <strong className="text-foreground">Grok</strong> безопасно и быстро — без зарубежной карты.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
