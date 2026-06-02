@@ -6,11 +6,13 @@ import {
   getListOrdersQueryKey,
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SEO } from "@/components/SEO";
 import { trackEvent } from "@/lib/analytics";
 
 export default function Cart() {
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
   const { data: cart } = useGetCart();
   const createOrder = useCreateOrder();
   const queryClient = useQueryClient();
