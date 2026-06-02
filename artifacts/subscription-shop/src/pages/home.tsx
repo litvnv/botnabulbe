@@ -127,7 +127,7 @@ export default function Home() {
           </div>
 
           <p className="text-sm text-muted-foreground max-w-xl mx-auto mb-3">
-            Оплата белорусской картой. Ручная активация на ваш аккаунт. Поддержка в Telegram.
+            Оплата белорусской картой по ЕРИП. Ручная активация на ваш аккаунт. Поддержка в Telegram.
           </p>
 
           <div className="flex flex-row items-center justify-center gap-2.5">
