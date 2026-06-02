@@ -158,9 +158,6 @@ export default function Home() {
               { n: "4", title: "Начинайте пользоваться", text: "Получите уведомление и пользуйтесь подпиской." },
             ].map((step, i, arr) => (
               <div key={step.n} className="relative flex items-start gap-3">
-                {i < arr.length - 1 && (
-                  <div className="hidden lg:block absolute top-3.5 left-[calc(100%+8px)] w-[calc(100%-16px)] h-px border-t-2 border-dashed border-border z-0" />
-                )}
                 <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-xs shrink-0 z-10">
                   {step.n}
                 </div>
