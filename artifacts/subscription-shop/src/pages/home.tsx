@@ -1,5 +1,5 @@
-import { Link } from "wouter";
-import { useListProducts, useGetCart, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
+import { Link, useLocation } from "wouter";
+import { useListProducts, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingCart, Zap, Star } from "lucide-react";
 import { useState } from "react";
@@ -72,10 +72,10 @@ const websiteJsonLd = {
 
 export default function Home() {
   const { data: products, isLoading } = useListProducts();
-  const { data: cart } = useGetCart();
   const addToCart = useAddToCart();
   const queryClient = useQueryClient();
   const [added, setAdded] = useState<Record<number, boolean>>({});
+  const [, navigate] = useLocation();
 
   function handleAddToCart(productId: number) {
     addToCart.mutate(
@@ -83,8 +83,7 @@ export default function Home() {
       {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
-          setAdded((prev) => ({ ...prev, [productId]: true }));
-          setTimeout(() => setAdded((prev) => ({ ...prev, [productId]: false })), 1500);
+          navigate("/cart");
         },
       }
     );

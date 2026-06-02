@@ -1,5 +1,5 @@
-import { Link } from "wouter";
-import { useListProducts, useGetCart, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
+import { Link, useLocation } from "wouter";
+import { useListProducts, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingCart, Star, ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -21,11 +21,11 @@ const TIER_LABELS: Record<string, string> = { basic: "Basic", pro: "Pro", team: 
 
 export default function Products() {
   const { data: products, isLoading } = useListProducts();
-  const { data: cart } = useGetCart();
   const addToCart = useAddToCart();
   const queryClient = useQueryClient();
   const [added, setAdded] = useState<Record<number, boolean>>({});
   const [filter, setFilter] = useState<Filter>("all");
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     if (products && products.length > 0) {
@@ -38,14 +38,13 @@ export default function Products() {
     addToCart.mutate({ data: { productId, quantity: 1 } }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
-        setAdded((prev) => ({ ...prev, [productId]: true }));
-        setTimeout(() => setAdded((prev) => ({ ...prev, [productId]: false })), 1500);
         trackEvent("add_to_cart", {
           product_id: productId,
           product_name: product?.name,
           brand: product?.brand,
           price: product?.price,
         });
+        navigate("/cart");
       },
     });
   }

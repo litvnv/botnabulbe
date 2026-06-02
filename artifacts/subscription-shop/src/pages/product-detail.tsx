@@ -1,8 +1,7 @@
-import { Link, useParams } from "wouter";
-import { useListProducts, useGetCart, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
+import { Link, useParams, useLocation } from "wouter";
+import { useListProducts, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { ShoppingCart, Star, ArrowLeft, Check } from "lucide-react";
-import { useState } from "react";
+import { ShoppingCart, Star, ArrowLeft } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
 import { trackEvent } from "@/lib/analytics";
@@ -21,10 +20,9 @@ function brandAccent(brand: string) {
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
   const { data: products, isLoading } = useListProducts();
-  const { data: cart } = useGetCart();
   const addToCart = useAddToCart();
   const queryClient = useQueryClient();
-  const [added, setAdded] = useState(false);
+  const [, navigate] = useLocation();
 
   const product = products?.find((p) => productSlug(p.brand, p.tier) === slug);
 
@@ -33,8 +31,6 @@ export default function ProductDetail() {
     addToCart.mutate({ data: { productId: product.id, quantity: 1 } }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
-        setAdded(true);
-        setTimeout(() => setAdded(false), 1500);
         trackEvent("add_to_cart", {
           product_id: product.id,
           product_name: product.name,
@@ -42,6 +38,7 @@ export default function ProductDetail() {
           price: product.price,
           source: "product_detail",
         });
+        navigate("/cart");
       },
     });
   }
@@ -76,8 +73,6 @@ export default function ProductDetail() {
   const tierLabel = TIER_LABELS[product.tier] ?? product.tier;
   const canonicalSlug = productSlug(product.brand, product.tier);
   const canonicalUrl = `/products/${canonicalSlug}`;
-
-  const inCartQty = cart?.items.find((i) => i.productId === product.id)?.quantity ?? 0;
 
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -175,32 +170,22 @@ export default function ProductDetail() {
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Возможности тарифа">
                 {(product.features as string[]).map((feature, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <span className={`mt-0.5 shrink-0 w-5 h-5 rounded-full flex items-center justify-center ${acc.check}`} aria-hidden="true">
-                      <Check size={12} strokeWidth={3} />
-                    </span>
+                    <span className={`mt-0.5 shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${acc.check}`} aria-hidden="true">✓</span>
                     <span className="text-sm text-card-foreground">{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-border flex items-center justify-between gap-4 flex-wrap">
-              <div className="space-y-1">
-                {inCartQty > 0 && (
-                  <p className="text-sm text-muted-foreground">
-                    В корзине: <span className="font-semibold text-foreground">{inCartQty} шт.</span>
-                  </p>
-                )}
-                <Link href="/cart" className="text-sm text-primary hover:underline">Перейти в корзину →</Link>
-              </div>
+            <div className="pt-4 border-t border-border flex items-center justify-end gap-4 flex-wrap">
               <button
                 onClick={handleAddToCart}
                 disabled={addToCart.isPending}
-                aria-label={`Добавить ${product.name} в корзину`}
-                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-base font-semibold text-white transition-all duration-150 ${added ? "bg-green-500 scale-95" : acc.btn} disabled:opacity-60`}
+                aria-label={`Подключить ${product.name}`}
+                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-base font-semibold text-white transition-all duration-150 ${acc.btn} disabled:opacity-60`}
               >
                 <ShoppingCart size={18} aria-hidden="true" />
-                {added ? "Добавлено!" : "Подключить"}
+                {addToCart.isPending ? "Загрузка..." : "Подключить"}
               </button>
             </div>
           </div>
