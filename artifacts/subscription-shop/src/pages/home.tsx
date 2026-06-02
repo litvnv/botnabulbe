@@ -134,6 +134,10 @@ export default function Home() {
             ))}
           </div>
 
+          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
+            Покупайте подписки на <strong className="text-foreground">ChatGPT</strong>, <strong className="text-foreground">Claude</strong> и <strong className="text-foreground">Grok</strong> безопасно и быстро — без зарубежной карты и посредников.
+          </p>
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href="/products">
               <button className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
