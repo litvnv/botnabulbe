@@ -116,10 +116,23 @@ export default function Home() {
             <Zap size={12} className="text-amber-500" />
             Официальные подписки — Мгновенная доставка
           </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-foreground leading-tight tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-6xl font-extrabold text-foreground leading-tight tracking-tight mb-6">
             Лучшие ИИ-инструменты<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">в одном месте.</span>
           </h1>
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            {[
+              { icon: "⭐", text: "Более 500 активированных подписок" },
+              { icon: "⚡", text: "Доступ за 5 минут" },
+              { icon: "🔒", text: "Гарантия замены при проблемах" },
+              { icon: "💬", text: "Поддержка в Telegram 24/7" },
+            ].map(({ icon, text }) => (
+              <div key={text} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted border border-border text-sm text-muted-foreground font-medium">
+                <span>{icon}</span>
+                <span>{text}</span>
+              </div>
+            ))}
+          </div>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
             Покупайте подписки на Claude, ChatGPT и Grok по выгодным ценам. Выберите план под свои задачи.
           </p>
