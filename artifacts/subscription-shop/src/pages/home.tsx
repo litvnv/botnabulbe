@@ -117,7 +117,7 @@ export default function Home() {
             Официальные подписки — Мгновенная доставка
           </div>
           <h1 className="text-4xl sm:text-6xl font-extrabold text-foreground leading-tight tracking-tight mb-6">
-            ChatGPT Plus, Claude Pro и Grok Pro<br />
+            Популярные нейросети<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">без зарубежной карты.</span>
           </h1>
           <div className="flex flex-wrap justify-center gap-3 mb-8">
