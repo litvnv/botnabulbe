@@ -65,6 +65,7 @@ export default function Products() {
   const queryClient = useQueryClient();
   const [, navigate] = useLocation();
   const [selectedBrand, setSelectedBrand] = useState<Brand | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<number | null>(null);
   const [pending, setPending] = useState<number | null>(null);
 
   useEffect(() => {
@@ -95,6 +96,11 @@ export default function Products() {
     (products?.filter((p) => p.brand === brand) ?? [])
       .slice()
       .sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0));
+
+  function selectBrand(brand: Brand) {
+    setSelectedBrand(brand);
+    setSelectedPlan(null);
+  }
 
   const itemListJsonLd = products
     ? {
@@ -177,7 +183,7 @@ export default function Products() {
               return (
                 <button
                   key={brand}
-                  onClick={() => setSelectedBrand(brand)}
+                  onClick={() => selectBrand(brand)}
                   className={`group flex items-center gap-3 p-3 rounded-xl border-2 bg-card hover:shadow-md transition-all duration-200 text-left ${acc.card}`}
                 >
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm shrink-0 ${acc.icon}`}>
@@ -193,12 +199,36 @@ export default function Products() {
             })}
           </div>
         ) : (
-          /* ── Шаг 2: карточки планов ── */
+          /* ── Шаг 2: кнопки планов + карточки ── */
+          <>
+            {(() => {
+              const plans = brandPlans(selectedBrand);
+              const acc = brandAccent(selectedBrand);
+              return (
+                <div className="flex items-center gap-2 flex-wrap mb-5">
+                  <button
+                    onClick={() => setSelectedPlan(null)}
+                    className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all ${selectedPlan === null ? `${acc.btn} text-white border-transparent` : "border-border text-muted-foreground hover:text-foreground"}`}
+                  >
+                    Все
+                  </button>
+                  {plans.map((p) => (
+                    <button
+                      key={p.id}
+                      onClick={() => setSelectedPlan(selectedPlan === p.id ? null : p.id)}
+                      className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all ${selectedPlan === p.id ? `${acc.btn} text-white border-transparent` : "border-border text-muted-foreground hover:text-foreground"}`}
+                    >
+                      {p.name}
+                    </button>
+                  ))}
+                </div>
+              );
+            })()}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {brandPlans(selectedBrand).length === 0 ? (
+            {brandPlans(selectedBrand).filter((p) => selectedPlan === null || p.id === selectedPlan).length === 0 ? (
               <p className="col-span-3 text-muted-foreground py-10 text-center">Нет доступных планов.</p>
             ) : (
-              brandPlans(selectedBrand).map((product) => {
+              brandPlans(selectedBrand).filter((p) => selectedPlan === null || p.id === selectedPlan).map((product) => {
                 const acc = brandAccent(product.brand);
                 const isPending = pending === product.id;
                 return (
@@ -247,6 +277,7 @@ export default function Products() {
               })
             )}
           </div>
+          </>
         )}
       </main>
     </div>
