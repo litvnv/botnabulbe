@@ -80,12 +80,21 @@ export default function Cart() {
           <p className="text-sm text-muted-foreground mb-4">
             Оставьте свои контакты — мы свяжемся с вами для подключения подписки.
           </p>
-          <div className="rounded-xl border border-border bg-muted/40 p-4 mb-6 space-y-2">
-            <p className="text-sm text-muted-foreground">
-              Для подключения подписки потребуются данные вашего аккаунта. После оформления мы свяжемся с вами и отправим инструкцию для безопасной активации.
+          <div className="rounded-xl border border-border bg-muted/30 p-4 mb-6">
+            <p className="text-sm font-semibold text-foreground mb-1">Как проходит активация?</p>
+            <p className="text-sm text-muted-foreground mb-3">
+              После оформления мы свяжемся с вами и отправим инструкцию для безопасной передачи данных аккаунта.
             </p>
-            <p className="text-xs text-muted-foreground">🔒 Данные используются только для подключения подписки.</p>
-            <p className="text-xs text-muted-foreground">⚡ Обычно активация занимает 5–10 минут.</p>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-background border border-border text-xs text-muted-foreground flex-1">
+                <span className="text-base">🔒</span>
+                <span>Данные используются только для подключения подписки</span>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-background border border-border text-xs text-muted-foreground flex-1">
+                <span className="text-base">⚡</span>
+                <span>Активация занимает 5–10 минут</span>
+              </div>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Форма оформления заказа">

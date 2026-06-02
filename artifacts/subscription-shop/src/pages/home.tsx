@@ -103,42 +103,42 @@ export default function Home() {
 
 
       <section aria-label="Главный баннер" className="border-b border-border bg-gradient-to-br from-background via-violet-50/30 to-emerald-50/20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-4">
-            <Zap size={12} className="text-amber-500" />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 text-center">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-2.5">
+            <Zap size={11} className="text-amber-500" />
             Официальные подписки — Мгновенная доставка
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground leading-tight tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground leading-tight tracking-tight mb-2.5">
             Подключим ChatGPT, Claude и Grok<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">за 5 минут.</span>
           </h1>
-          <div className="flex flex-wrap justify-center gap-2 mb-4">
+          <div className="flex flex-wrap justify-center gap-1.5 mb-2.5">
             {[
-              { icon: "⭐", text: "500+ успешно активированных подписок" },
+              { icon: "⭐", text: "500+ активаций" },
               { icon: "⚡", text: "Доступ за 5 минут" },
-              { icon: "🔒", text: "Гарантия замены при проблемах" },
-              { icon: "💬", text: "Поддержка в Telegram 24/7" },
+              { icon: "🔒", text: "Гарантия замены" },
+              { icon: "💬", text: "Telegram 24/7" },
             ].map(({ icon, text }) => (
-              <div key={text} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted border border-border text-sm text-muted-foreground font-medium">
+              <div key={text} className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-muted border border-border text-xs text-muted-foreground font-medium">
                 <span>{icon}</span>
                 <span>{text}</span>
               </div>
             ))}
           </div>
 
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-4">
+          <p className="text-sm text-muted-foreground max-w-xl mx-auto mb-3">
             Оплата белорусской картой. Ручная активация на ваш аккаунт. Поддержка в Telegram.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
             <Link href="/products">
-              <button className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
+              <button className="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity">
                 Все подписки
               </button>
             </Link>
             <button
               onClick={() => document.getElementById("popular")?.scrollIntoView({ behavior: "smooth" })}
-              className="px-6 py-3 rounded-lg border-2 border-border bg-background text-foreground font-semibold hover:border-primary hover:text-primary transition-colors"
+              className="px-5 py-2.5 rounded-lg border-2 border-border bg-background text-foreground font-semibold text-sm hover:border-primary hover:text-primary transition-colors"
             >
               ★ Популярные
             </button>
