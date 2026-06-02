@@ -109,8 +109,8 @@ export default function Home() {
             Официальные подписки — Мгновенная доставка
           </div>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground leading-tight tracking-tight mb-4">
-            Популярные нейросети<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">без зарубежной карты.</span>
+            Подключим ChatGPT Plus, Claude Pro<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">и Grok Pro за 5–10 минут.</span>
           </h1>
           <div className="flex flex-wrap justify-center gap-2 mb-4">
             {[
@@ -127,7 +127,7 @@ export default function Home() {
           </div>
 
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-4">
-            Покупайте подписки на <strong className="text-foreground">ChatGPT</strong>, <strong className="text-foreground">Claude</strong> и <strong className="text-foreground">Grok</strong> безопасно и быстро — без зарубежной карты.
+            Оплата белорусской картой. Ручная активация на ваш аккаунт. Поддержка в Telegram.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
