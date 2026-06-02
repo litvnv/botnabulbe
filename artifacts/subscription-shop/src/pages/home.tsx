@@ -130,7 +130,7 @@ export default function Home() {
             Оплата белорусской картой. Ручная активация на ваш аккаунт. Поддержка в Telegram.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          <div className="flex flex-row items-center justify-center gap-2.5">
             <Link href="/products">
               <button className="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity">
                 Все подписки
