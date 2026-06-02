@@ -106,7 +106,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 text-center">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-2.5">
             <Zap size={11} className="text-amber-500" />
-            Официальные подписки — Мгновенная доставка
+            Официальные подписки — Активация за 5–10 минут
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground leading-tight tracking-tight mb-2.5">
             Подключим ChatGPT, Claude и Grok<br />
