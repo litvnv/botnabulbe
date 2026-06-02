@@ -114,7 +114,7 @@ export default function Home() {
           </h1>
           <div className="flex flex-wrap justify-center gap-1.5 mb-2.5">
             {[
-              { icon: "⭐", text: "500+ активаций" },
+              { icon: "⭐", text: "500+ успешных активаций" },
               { icon: "⚡", text: "Доступ за 5 минут" },
               { icon: "🔒", text: "Гарантия замены" },
               { icon: "💬", text: "Telegram 24/7" },
