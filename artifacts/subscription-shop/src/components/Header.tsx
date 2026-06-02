@@ -29,7 +29,7 @@ export function Header({ activePage }: HeaderProps) {
             href="/products"
             className={`hover:text-foreground transition-colors ${activePage === "products" ? "text-foreground" : ""}`}
           >
-            Все планы
+            Все подписки
           </Link>
         </nav>
         <div className="flex items-center gap-2 ml-auto">

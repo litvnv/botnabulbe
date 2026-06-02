@@ -99,7 +99,7 @@ export default function Products() {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://botnabulbe.store/" },
-      { "@type": "ListItem", "position": 2, "name": "Все планы", "item": "https://botnabulbe.store/products" },
+      { "@type": "ListItem", "position": 2, "name": "Все подписки", "item": "https://botnabulbe.store/products" },
     ],
   };
 
@@ -123,7 +123,7 @@ export default function Products() {
               <ArrowLeft size={14} aria-hidden="true" /> Назад в магазин
             </Link>
           </nav>
-          <h1 className="text-3xl font-extrabold text-foreground">Все планы</h1>
+          <h1 className="text-3xl font-extrabold text-foreground">Все подписки</h1>
           <p className="text-muted-foreground mt-1">Выберите ИИ-подписку под свои задачи</p>
         </div>
 

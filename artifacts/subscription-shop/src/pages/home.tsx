@@ -141,7 +141,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href="/products">
               <button className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
-                Все планы
+                Все подписки
               </button>
             </Link>
           </div>
