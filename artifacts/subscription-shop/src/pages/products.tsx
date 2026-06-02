@@ -195,7 +195,7 @@ export default function Products() {
                           className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 ${justAdded ? "bg-green-500 scale-95" : acc.btn}`}
                         >
                           <ShoppingCart size={14} aria-hidden="true" />
-                          {justAdded ? "Добавлено!" : "В корзину"}
+                          {justAdded ? "Добавлено!" : "Подключить"}
                         </button>
                       </div>
                     </div>

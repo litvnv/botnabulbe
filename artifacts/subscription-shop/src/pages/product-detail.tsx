@@ -200,7 +200,7 @@ export default function ProductDetail() {
                 className={`flex items-center gap-2 px-6 py-3 rounded-xl text-base font-semibold text-white transition-all duration-150 ${added ? "bg-green-500 scale-95" : acc.btn} disabled:opacity-60`}
               >
                 <ShoppingCart size={18} aria-hidden="true" />
-                {added ? "Добавлено!" : "В корзину"}
+                {added ? "Добавлено!" : "Подключить"}
               </button>
             </div>
           </div>
