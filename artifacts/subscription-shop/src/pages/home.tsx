@@ -117,8 +117,8 @@ export default function Home() {
             Официальные подписки — Мгновенная доставка
           </div>
           <h1 className="text-4xl sm:text-6xl font-extrabold text-foreground leading-tight tracking-tight mb-6">
-            Лучшие ИИ-инструменты<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">в одном месте.</span>
+            ChatGPT Plus, Claude Pro и Grok Pro<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">без зарубежной карты.</span>
           </h1>
           <div className="flex flex-wrap justify-center gap-3 mb-8">
             {[
@@ -134,7 +134,7 @@ export default function Home() {
             ))}
           </div>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
-            Покупайте подписки на Claude, ChatGPT и Grok по выгодным ценам. Выберите план под свои задачи.
+            Моментальная активация за 5 минут.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href="/products">
