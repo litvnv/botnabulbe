@@ -77,9 +77,16 @@ export default function Cart() {
       <main className="max-w-lg mx-auto px-4 sm:px-6 py-12">
         <div className="rounded-2xl border border-border bg-card p-8">
           <h1 className="text-2xl font-extrabold text-foreground mb-2">Оформление заказа</h1>
-          <p className="text-sm text-muted-foreground mb-8">
+          <p className="text-sm text-muted-foreground mb-4">
             Оставьте свои контакты — мы свяжемся с вами для подключения подписки.
           </p>
+          <div className="rounded-xl border border-border bg-muted/40 p-4 mb-6 space-y-2">
+            <p className="text-sm text-muted-foreground">
+              Для подключения подписки потребуются данные вашего аккаунта. После оформления мы свяжемся с вами и отправим инструкцию для безопасной активации.
+            </p>
+            <p className="text-xs text-muted-foreground">🔒 Данные используются только для подключения подписки.</p>
+            <p className="text-xs text-muted-foreground">⚡ Обычно активация занимает 5–10 минут.</p>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Форма оформления заказа">
             <div>
