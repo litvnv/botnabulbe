@@ -126,7 +126,7 @@ export default function Cart() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1" htmlFor="customer-login">Логин (Telegram / Viber)</label>
+              <label className="block text-sm font-medium mb-1" htmlFor="customer-login">Логин Telegram</label>
               <input
                 id="customer-login"
                 type="text"
