@@ -89,12 +89,7 @@ export default function Home() {
     );
   }
 
-  const brands = ["claude", "chatgpt", "grok"];
   const BRAND_ORDER: Record<string, number> = { claude: 0, chatgpt: 1, grok: 2 };
-  const byBrand = (brand: string) =>
-    (products?.filter((p) => p.brand === brand) ?? [])
-      .slice()
-      .sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0));
 
   return (
     <div className="min-h-screen bg-background">
@@ -194,40 +189,6 @@ export default function Home() {
         </section>
       )}
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-14">
-        {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => <div key={i} className="h-72 rounded-xl bg-muted animate-pulse" />)}
-          </div>
-        ) : (
-          brands.map((brand) => {
-            const brandProducts = byBrand(brand);
-            if (!brandProducts.length) return null;
-            const acc = brandAccent(brand);
-            return (
-              <section key={brand} aria-label={`Подписки ${BRAND_LABELS[brand]}`}>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${acc.icon}`} aria-hidden="true">
-                    {brandInitial(brand)}
-                  </div>
-                  <h2 className="text-2xl font-bold text-foreground">{BRAND_LABELS[brand]}</h2>
-                  <span className="text-muted-foreground text-sm">{brandSubtitle(brand)}</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {brandProducts.map((product) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product as Product}
-                      onAddToCart={handleAddToCart}
-                      justAdded={added[product.id] ?? false}
-                    />
-                  ))}
-                </div>
-              </section>
-            );
-          })
-        )}
-      </main>
 
       <footer className="border-t border-border mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 text-sm text-muted-foreground">
