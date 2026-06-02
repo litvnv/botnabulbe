@@ -136,6 +136,12 @@ export default function Home() {
                 Все подписки
               </button>
             </Link>
+            <button
+              onClick={() => document.getElementById("popular")?.scrollIntoView({ behavior: "smooth" })}
+              className="px-6 py-3 rounded-lg border-2 border-border bg-background text-foreground font-semibold hover:border-primary hover:text-primary transition-colors"
+            >
+              ★ Популярные
+            </button>
           </div>
         </div>
       </section>
@@ -167,7 +173,7 @@ export default function Home() {
 
       {/* Популярные подписки */}
       {!isLoading && (products?.some((p) => p.popular)) && (
-        <section aria-label="Популярные подписки" className="border-b border-border bg-muted/30">
+        <section id="popular" aria-label="Популярные подписки" className="border-b border-border bg-muted/30">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
             <div className="flex items-center gap-2 mb-6">
               <Star size={18} className="text-amber-500 fill-amber-400" />
