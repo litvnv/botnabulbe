@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { SEO } from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
 import { trackEvent } from "@/lib/analytics";
+import { productSlug } from "@/lib/utils";
 
 type Filter = "all" | "claude" | "chatgpt" | "grok";
 
@@ -167,7 +168,11 @@ export default function Products() {
                           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${acc.tag}`}>{BRAND_LABELS[product.brand] ?? product.brand}</span>
                           <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">{TIER_LABELS[product.tier] ?? product.tier}</span>
                         </div>
-                        <h2 className="font-bold text-lg text-card-foreground">{product.name}</h2>
+                        <h2 className="font-bold text-lg text-card-foreground">
+                          <Link href={`/products/${productSlug(product.brand, product.tier)}`} className="hover:underline underline-offset-2">
+                            {product.name}
+                          </Link>
+                        </h2>
                         <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>
                       </div>
                       <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
