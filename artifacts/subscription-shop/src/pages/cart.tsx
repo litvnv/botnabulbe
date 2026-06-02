@@ -76,10 +76,7 @@ export default function Cart() {
 
       <main className="max-w-lg mx-auto px-4 sm:px-6 py-12">
         <div className="rounded-2xl border border-border bg-card p-8">
-          <h1 className="text-2xl font-extrabold text-foreground mb-2">Оформление заказа</h1>
-          <p className="text-sm text-muted-foreground mb-4">
-            Оставьте свои контакты — мы свяжемся с вами для подключения подписки.
-          </p>
+          <h1 className="text-2xl font-extrabold text-foreground mb-4">Оформление заказа</h1>
           <div className="rounded-xl border border-border bg-muted/30 p-4 mb-6">
             <p className="text-sm font-semibold text-foreground mb-1">Как проходит активация?</p>
             <p className="text-sm text-muted-foreground mb-3">
