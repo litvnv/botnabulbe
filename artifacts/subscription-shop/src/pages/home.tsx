@@ -52,7 +52,7 @@ const organizationJsonLd = {
   "url": "https://botnabulbe.store",
   "logo": "https://botnabulbe.store/logo.png",
   "description": "Магазин подписок на ИИ-инструменты: Claude, ChatGPT, Grok",
-  "sameAs": []
+  "sameAs": ["https://t.me/bot_na_bulbe"]
 };
 
 const websiteJsonLd = {
@@ -64,7 +64,7 @@ const websiteJsonLd = {
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://botnabulbe.store/products"
+      "urlTemplate": "https://botnabulbe.store/products?q={search_term_string}"
     },
     "query-input": "required name=search_term_string"
   }

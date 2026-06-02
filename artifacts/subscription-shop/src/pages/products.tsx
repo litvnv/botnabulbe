@@ -86,7 +86,7 @@ export default function Products() {
             "offers": {
               "@type": "Offer",
               "price": p.price,
-              "priceCurrency": "BYR",
+              "priceCurrency": "BYN",
               "availability": "https://schema.org/InStock",
             },
           },
