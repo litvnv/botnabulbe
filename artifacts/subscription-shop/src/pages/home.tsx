@@ -24,7 +24,7 @@ const BRAND_LABELS: Record<string, string> = { claude: "Claude", chatgpt: "ChatG
 const BRAND_COLORS: Record<string, { primary: string; light: string; lighter: string; gradient: string }> = {
   claude:  { primary: "#D97757", light: "#F9EDE8", lighter: "#FDF5F2", gradient: "linear-gradient(135deg, #D97757 0%, #E8956B 100%)" },
   chatgpt: { primary: "#10A37F", light: "#E6F5F1", lighter: "#F0FAF7", gradient: "linear-gradient(135deg, #10A37F 0%, #1DC49A 100%)" },
-  grok:    { primary: "#1A73E8", light: "#E3EFFE", lighter: "#F0F6FF", gradient: "linear-gradient(135deg, #1A73E8 0%, #4A9EFF 100%)" },
+  grok:    { primary: "#374151", light: "#E5E7EB", lighter: "#F9FAFB", gradient: "linear-gradient(135deg, #374151 0%, #6B7280 100%)" },
 };
 
 function brandColor(brand: string) {
