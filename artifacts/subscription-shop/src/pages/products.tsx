@@ -12,34 +12,14 @@ type Brand = "claude" | "chatgpt" | "grok";
 const BRAND_LABELS: Record<string, string> = { claude: "Claude", chatgpt: "ChatGPT", grok: "Grok" };
 const BRAND_SUBTITLES: Record<string, string> = { claude: "от Anthropic", chatgpt: "от OpenAI", grok: "от xAI" };
 
-function brandAccent(brand: string) {
-  if (brand === "claude") return {
-    btn: "bg-violet-600 hover:bg-violet-700",
-    card: "border-violet-200 hover:border-violet-400 hover:shadow-violet-100",
-    icon: "bg-violet-100 text-violet-700",
-    badge: "bg-violet-100 text-violet-700 border-violet-200",
-    bar: "bg-violet-600",
-    ring: "ring-violet-300",
-    popular: "bg-violet-600",
-  };
-  if (brand === "chatgpt") return {
-    btn: "bg-emerald-600 hover:bg-emerald-700",
-    card: "border-emerald-200 hover:border-emerald-400 hover:shadow-emerald-100",
-    icon: "bg-emerald-100 text-emerald-700",
-    badge: "bg-emerald-100 text-emerald-700 border-emerald-200",
-    bar: "bg-emerald-600",
-    ring: "ring-emerald-300",
-    popular: "bg-emerald-600",
-  };
-  return {
-    btn: "bg-orange-500 hover:bg-orange-600",
-    card: "border-orange-200 hover:border-orange-400 hover:shadow-orange-100",
-    icon: "bg-orange-100 text-orange-700",
-    badge: "bg-orange-100 text-orange-700 border-orange-200",
-    bar: "bg-orange-500",
-    ring: "ring-orange-300",
-    popular: "bg-orange-500",
-  };
+const BRAND_COLORS: Record<string, { primary: string; light: string; lighter: string; gradient: string }> = {
+  claude:  { primary: "#D97757", light: "#F9EDE8", lighter: "#FDF5F2", gradient: "linear-gradient(135deg, #D97757 0%, #E8956B 100%)" },
+  chatgpt: { primary: "#10A37F", light: "#E6F5F1", lighter: "#F0FAF7", gradient: "linear-gradient(135deg, #10A37F 0%, #1DC49A 100%)" },
+  grok:    { primary: "#FF6B00", light: "#FFF0E5", lighter: "#FFF7F0", gradient: "linear-gradient(135deg, #FF6B00 0%, #FF9240 100%)" },
+};
+
+function brandColor(brand: string) {
+  return BRAND_COLORS[brand] ?? BRAND_COLORS.grok;
 }
 
 function brandInitial(brand: string) {
@@ -154,7 +134,10 @@ export default function Products() {
 
           {selectedBrand ? (
             <div className="flex items-center gap-3">
-              <div className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-base ${brandAccent(selectedBrand).icon}`}>
+              <div
+                className="w-9 h-9 rounded-lg flex items-center justify-center font-bold text-base text-white"
+                style={{ background: brandColor(selectedBrand).gradient }}
+              >
                 {brandInitial(selectedBrand)}
               </div>
               <div>
@@ -178,22 +161,26 @@ export default function Products() {
           /* ── Шаг 1: выбор бренда ── */
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {BRANDS.filter((b) => (products?.some((p) => p.brand === b))).map((brand) => {
-              const acc = brandAccent(brand);
+              const c = brandColor(brand);
               const count = brandPlans(brand).length;
               return (
                 <button
                   key={brand}
                   onClick={() => selectBrand(brand)}
-                  className={`group flex items-center gap-3 p-3 rounded-xl border-2 bg-card hover:shadow-md transition-all duration-200 text-left ${acc.card}`}
+                  className="group flex items-center gap-3 p-3 rounded-xl border-2 bg-card hover:shadow-md transition-all duration-200 text-left"
+                  style={{ borderColor: c.light, backgroundColor: c.lighter }}
                 >
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm shrink-0 ${acc.icon}`}>
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm shrink-0"
+                    style={{ background: c.gradient, color: "#fff" }}
+                  >
                     {brandInitial(brand)}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-sm text-foreground">{BRAND_LABELS[brand]}</div>
+                    <div className="font-bold text-sm" style={{ color: c.primary }}>{BRAND_LABELS[brand]}</div>
                     <div className="text-xs text-muted-foreground">{count} {count === 1 ? "план" : count < 5 ? "плана" : "планов"}</div>
                   </div>
-                  <ChevronRight size={16} className="shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  <ChevronRight size={16} className="shrink-0 transition-colors" style={{ color: c.primary }} />
                 </button>
               );
             })}
@@ -203,12 +190,15 @@ export default function Products() {
           <>
             {(() => {
               const plans = brandPlans(selectedBrand);
-              const acc = brandAccent(selectedBrand);
+              const c = brandColor(selectedBrand);
               return (
                 <div className="flex items-center gap-2 flex-wrap mb-5">
                   <button
                     onClick={() => setSelectedPlan(null)}
-                    className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all ${selectedPlan === null ? `${acc.btn} text-white border-transparent` : "border-border text-muted-foreground hover:text-foreground"}`}
+                    className="px-3 py-1.5 rounded-full text-sm font-semibold border transition-all"
+                    style={selectedPlan === null
+                      ? { background: c.gradient, color: "#fff", borderColor: "transparent" }
+                      : { borderColor: "#e2e8f0", color: "#64748b" }}
                   >
                     Все
                   </button>
@@ -216,7 +206,10 @@ export default function Products() {
                     <button
                       key={p.id}
                       onClick={() => setSelectedPlan(selectedPlan === p.id ? null : p.id)}
-                      className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all ${selectedPlan === p.id ? `${acc.btn} text-white border-transparent` : "border-border text-muted-foreground hover:text-foreground"}`}
+                      className="px-3 py-1.5 rounded-full text-sm font-semibold border transition-all"
+                      style={selectedPlan === p.id
+                        ? { background: c.gradient, color: "#fff", borderColor: "transparent" }
+                        : { borderColor: "#e2e8f0", color: "#64748b" }}
                     >
                       {p.name}
                     </button>
@@ -229,19 +222,27 @@ export default function Products() {
               <p className="col-span-3 text-muted-foreground py-10 text-center">Нет доступных планов.</p>
             ) : (
               brandPlans(selectedBrand).filter((p) => selectedPlan === null || p.id === selectedPlan).map((product) => {
-                const acc = brandAccent(product.brand);
+                const c = brandColor(product.brand);
                 const isPending = pending === product.id;
                 return (
                   <article
                     key={product.id}
-                    className={`relative flex flex-col rounded-2xl border-2 bg-card overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ${product.popular ? `${acc.card} ring-1 ${acc.ring}` : acc.card}`}
+                    className="relative flex flex-col rounded-2xl border-2 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+                    style={{
+                      borderColor: product.popular ? c.primary : c.light,
+                      backgroundColor: "#fff",
+                      boxShadow: product.popular ? `0 0 0 2px ${c.primary}22` : undefined,
+                    }}
                   >
                     {product.popular && (
-                      <span className={`absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wide text-white px-2 py-0.5 rounded-full ${acc.popular}`}>
+                      <span
+                        className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wide text-white px-2 py-0.5 rounded-full"
+                        style={{ background: c.gradient }}
+                      >
                         ★ Популярный
                       </span>
                     )}
-                    <div className={`h-1.5 w-full ${acc.bar}`} />
+                    <div className="h-1.5 w-full" style={{ background: c.gradient }} />
                     <div className="p-5 flex flex-col flex-1 gap-4">
                       <div className="space-y-1">
                         <h2 className="font-bold text-lg text-card-foreground pr-16">{product.name}</h2>
@@ -251,7 +252,11 @@ export default function Products() {
                         <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
                           {(product.features as string[]).map((feature, i) => (
                             <li key={i} className="flex items-start gap-2 text-sm">
-                              <span className={`mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${acc.icon}`} aria-hidden="true">✓</span>
+                              <span
+                                className="mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold text-white"
+                                style={{ background: c.gradient }}
+                                aria-hidden="true"
+                              >✓</span>
                               {feature}
                             </li>
                           ))}
@@ -259,14 +264,15 @@ export default function Products() {
                       )}
                       <div className="pt-3 border-t border-border flex items-end justify-between gap-3">
                         <div>
-                          <div className="text-2xl font-extrabold">{product.price} BYN</div>
+                          <div className="text-2xl font-extrabold" style={{ color: c.primary }}>{product.price} BYN</div>
                           {product.pricePerMonth && <div className="text-xs text-muted-foreground">{product.pricePerMonth} BYN/мес</div>}
                           {product.tariff && <div className="text-xs text-muted-foreground mt-0.5">{product.tariff}</div>}
                         </div>
                         <button
                           onClick={() => handleSelect(product.id)}
                           disabled={isPending}
-                          className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 disabled:opacity-60 ${acc.btn}`}
+                          className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 disabled:opacity-60"
+                          style={{ background: c.gradient }}
                         >
                           {isPending ? "..." : "Подключить"}
                         </button>
