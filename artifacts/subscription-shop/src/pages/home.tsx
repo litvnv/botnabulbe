@@ -104,16 +104,13 @@ export default function Home() {
 
       <section aria-label="Главный баннер" className="border-b border-border bg-gradient-to-br from-background via-violet-50/30 to-emerald-50/20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 text-center">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-2.5">
-            <Zap size={11} className="text-amber-500" />
-            Официальные подписки — Активация за 5–10 минут
-          </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground leading-tight tracking-tight mb-2.5">
             Подключим ChatGPT, Claude и Grok<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">за 5 минут.</span>
           </h1>
           <div className="flex flex-wrap justify-center gap-1.5 mb-2.5">
             {[
+              { icon: "✅", text: "Официальные подписки" },
               { icon: "⭐", text: "500+ успешных активаций" },
               { icon: "⚡", text: "Доступ за 5 минут" },
               { icon: "🔒", text: "Гарантия замены" },
