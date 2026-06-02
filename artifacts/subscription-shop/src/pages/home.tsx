@@ -117,7 +117,7 @@ export default function Home() {
               { icon: "⭐", text: "500+ успешных активаций" },
               { icon: "⚡", text: "Доступ за 5 минут" },
               { icon: "🔒", text: "Гарантия замены" },
-              { icon: "💬", text: "Telegram 24/7" },
+              { icon: "💬", text: "Поддержка в Telegram 24/7" },
             ].map(({ icon, text }) => (
               <div key={text} className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-muted border border-border text-xs text-muted-foreground font-medium">
                 <span>{icon}</span>
