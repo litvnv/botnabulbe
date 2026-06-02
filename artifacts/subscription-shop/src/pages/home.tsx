@@ -111,16 +111,16 @@ export default function Home() {
 
 
       <section aria-label="Главный баннер" className="border-b border-border bg-gradient-to-br from-background via-violet-50/30 to-emerald-50/20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-muted text-xs text-muted-foreground font-medium mb-4">
             <Zap size={12} className="text-amber-500" />
             Официальные подписки — Мгновенная доставка
           </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-foreground leading-tight tracking-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground leading-tight tracking-tight mb-4">
             Популярные нейросети<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">без зарубежной карты.</span>
           </h1>
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
+          <div className="flex flex-wrap justify-center gap-2 mb-4">
             {[
               { icon: "⭐", text: "Более 500 активированных подписок" },
               { icon: "⚡", text: "Доступ за 5 минут" },
@@ -134,7 +134,7 @@ export default function Home() {
             ))}
           </div>
 
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
+          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-4">
             Покупайте подписки на <strong className="text-foreground">ChatGPT</strong>, <strong className="text-foreground">Claude</strong> и <strong className="text-foreground">Grok</strong> безопасно и быстро — без зарубежной карты.
           </p>
 
