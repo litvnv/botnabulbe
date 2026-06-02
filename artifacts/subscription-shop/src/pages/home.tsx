@@ -109,8 +109,8 @@ export default function Home() {
             Официальные подписки — Мгновенная доставка
           </div>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground leading-tight tracking-tight mb-4">
-            Подключим ChatGPT Plus, Claude Pro<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">и Grok Pro за 5–10 минут.</span>
+            Подключим ChatGPT, Claude и Grok<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-orange-500 to-emerald-500">за 5 минут.</span>
           </h1>
           <div className="flex flex-wrap justify-center gap-2 mb-4">
             {[
