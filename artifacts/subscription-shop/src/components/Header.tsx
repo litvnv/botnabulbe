@@ -38,6 +38,13 @@ export function Header({ activePage }: HeaderProps) {
             +375 25 913-09-22
           </a>
           <a
+            href="tel:+375259130922"
+            aria-label="Позвонить"
+            className="sm:hidden flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+          >
+            <Phone size={16} />
+          </a>
+          <a
             href="https://t.me/bot_na_bulbe"
             target="_blank"
             rel="noopener noreferrer"
