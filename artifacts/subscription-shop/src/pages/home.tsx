@@ -355,7 +355,7 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
             <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">{tierLabel[product.tier] ?? product.tier}</span>
           </div>
           <h3 className="font-bold text-lg text-card-foreground leading-tight">{product.name}</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>
+          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{product.description}</p>
         </div>
         <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
           {product.features.map((feature, i) => (

@@ -208,7 +208,7 @@ export default function Products() {
                         <span className="text-xs font-semibold" style={{ color: c.primary }}>{BRAND_LABELS[product.brand]}</span>
                       </div>
                       <h2 className="font-bold text-lg text-card-foreground pr-16">{product.name}</h2>
-                      {product.description && <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>}
+                      {product.description && <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{product.description}</p>}
                     </div>
                     {(product.features as string[]).length > 0 && (
                       <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">

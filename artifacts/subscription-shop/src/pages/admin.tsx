@@ -586,7 +586,12 @@ function AdminPanel() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-sm font-medium mb-1">Описание</label>
+                    <label className="block text-sm font-medium mb-1">
+                      Описание
+                      <span className={`ml-2 text-xs font-normal ${form.description.length > 120 ? "text-amber-600" : "text-muted-foreground"}`}>
+                        {form.description.length} симв.{form.description.length > 120 ? " — в карточке обрежется до 2 строк" : ""}
+                      </span>
+                    </label>
                     <textarea
                       value={form.description}
                       onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
