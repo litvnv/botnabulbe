@@ -2,11 +2,14 @@ import { useLocation } from "wouter";
 import {
   useGetCart,
   useCreateOrder,
+  useUpdateCartItem,
+  useRemoveFromCart,
   getGetCartQueryKey,
   getListOrdersQueryKey,
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
+import { Trash2 } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { trackEvent } from "@/lib/analytics";
 
@@ -85,6 +88,21 @@ export default function Cart() {
     );
   }
 
+  const updateItem = useUpdateCartItem();
+  const removeItem = useRemoveFromCart();
+
+  function handleQuantity(productId: number, newQty: number) {
+    if (newQty <= 0) {
+      removeItem.mutate({ productId }, {
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() }),
+      });
+    } else {
+      updateItem.mutate({ productId, data: { quantity: newQty } }, {
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() }),
+      });
+    }
+  }
+
   const cartItems = cart?.items ?? [];
 
   return (
@@ -123,19 +141,37 @@ export default function Cart() {
                       </div>
                       <div className="font-bold text-sm text-foreground truncate">{item.product.name}</div>
                     </div>
-                    <div className="text-right shrink-0">
-                      <div className="text-lg font-extrabold" style={{ color: c.primary }}>
-                        {item.product.price} BYN
+                    <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleQuantity(item.productId, item.quantity - 1)}
+                          className="w-7 h-7 rounded-full border border-border bg-background flex items-center justify-center text-sm font-bold text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+                          aria-label="Уменьшить количество"
+                        >
+                          {item.quantity === 1 ? <Trash2 size={12} /> : "−"}
+                        </button>
+                        <span className="w-5 text-center text-sm font-bold text-foreground">{item.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleQuantity(item.productId, item.quantity + 1)}
+                          className="w-7 h-7 rounded-full border border-border bg-background flex items-center justify-center text-sm font-bold text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+                          aria-label="Увеличить количество"
+                        >
+                          +
+                        </button>
                       </div>
-                      {item.quantity > 1 && (
-                        <div className="text-xs text-muted-foreground">× {item.quantity}</div>
-                      )}
+                      <div className="text-right min-w-[60px]">
+                        <div className="text-base font-extrabold" style={{ color: c.primary }}>
+                          {item.product.price * item.quantity} BYN
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               );
             })}
-            {cartItems.length > 1 && cart?.total && (
+            {cart?.total && (cartItems.length > 1 || cartItems.some(i => i.quantity > 1)) && (
               <div className="flex justify-between items-center px-1 pt-1">
                 <span className="text-sm text-muted-foreground">Итого</span>
                 <span className="font-extrabold text-foreground">{cart.total} BYN</span>
