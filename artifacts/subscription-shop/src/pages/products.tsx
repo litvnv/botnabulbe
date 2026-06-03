@@ -233,10 +233,12 @@ export default function Products() {
                       <button
                         onClick={() => handleSelect(product.id)}
                         disabled={isPending}
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150 disabled:opacity-60"
+                        className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-200 hover:brightness-110 hover:shadow-md hover:scale-105 active:scale-95 disabled:opacity-60 disabled:scale-100"
                         style={{ background: c.gradient }}
                       >
-                        {isPending ? "..." : "Подключить"}
+                        {isPending ? (
+                          <span className="inline-block animate-spin">⏳</span>
+                        ) : "Подключить"}
                       </button>
                     </div>
                   </div>

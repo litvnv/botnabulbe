@@ -378,11 +378,20 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
           <button
             onClick={() => onAddToCart(product.id)}
             aria-label={`Добавить ${product.name} в корзину`}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-150"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all duration-200 hover:brightness-110 hover:shadow-md hover:scale-105 active:scale-95"
             style={justAdded ? { backgroundColor: "#22c55e" } : { background: c.gradient }}
           >
-            <ShoppingCart size={14} aria-hidden="true" />
-            {justAdded ? "Добавлено!" : "Подключить"}
+            {justAdded ? (
+              <>
+                <span className="inline-block animate-bounce" aria-hidden="true">✓</span>
+                Добавлено!
+              </>
+            ) : (
+              <>
+                <ShoppingCart size={14} aria-hidden="true" />
+                Подключить
+              </>
+            )}
           </button>
         </div>
       </div>
