@@ -10,6 +10,24 @@ import { useState, useEffect } from "react";
 import { SEO } from "@/components/SEO";
 import { trackEvent } from "@/lib/analytics";
 
+const BRAND_LABELS: Record<string, string> = { claude: "Claude", chatgpt: "ChatGPT", grok: "Grok" };
+
+const BRAND_COLORS: Record<string, { primary: string; light: string; lighter: string; gradient: string }> = {
+  claude:  { primary: "#D97757", light: "#F9EDE8", lighter: "#FDF5F2", gradient: "linear-gradient(135deg, #D97757 0%, #E8956B 100%)" },
+  chatgpt: { primary: "#10A37F", light: "#E6F5F1", lighter: "#F0FAF7", gradient: "linear-gradient(135deg, #10A37F 0%, #1DC49A 100%)" },
+  grok:    { primary: "#374151", light: "#E5E7EB", lighter: "#F9FAFB", gradient: "linear-gradient(135deg, #374151 0%, #6B7280 100%)" },
+};
+
+function brandColor(brand: string) {
+  return BRAND_COLORS[brand] ?? BRAND_COLORS.grok;
+}
+
+function brandInitial(brand: string) {
+  if (brand === "claude") return "C";
+  if (brand === "chatgpt") return "G";
+  return "X";
+}
+
 export default function Cart() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -67,6 +85,8 @@ export default function Cart() {
     );
   }
 
+  const cartItems = cart?.items ?? [];
+
   return (
     <div className="min-h-screen bg-background">
       <SEO
@@ -77,6 +97,53 @@ export default function Cart() {
       />
 
       <main className="max-w-lg mx-auto px-4 sm:px-6 py-12">
+
+        {/* Блок выбранного товара */}
+        {cartItems.length > 0 && (
+          <div className="mb-5 space-y-2">
+            {cartItems.map((item) => {
+              const c = brandColor(item.product.brand);
+              return (
+                <div
+                  key={item.productId}
+                  className="rounded-2xl border-2 overflow-hidden"
+                  style={{ borderColor: c.light, backgroundColor: c.lighter }}
+                >
+                  <div className="h-1 w-full" style={{ background: c.gradient }} />
+                  <div className="px-4 py-3 flex items-center gap-3">
+                    <div
+                      className="w-9 h-9 rounded-lg flex items-center justify-center font-extrabold text-sm text-white shrink-0"
+                      style={{ background: c.gradient }}
+                    >
+                      {brandInitial(item.product.brand)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs font-semibold mb-0.5" style={{ color: c.primary }}>
+                        {BRAND_LABELS[item.product.brand] ?? item.product.brand}
+                      </div>
+                      <div className="font-bold text-sm text-foreground truncate">{item.product.name}</div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-lg font-extrabold" style={{ color: c.primary }}>
+                        {item.product.price} BYN
+                      </div>
+                      {item.quantity > 1 && (
+                        <div className="text-xs text-muted-foreground">× {item.quantity}</div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+            {cartItems.length > 1 && cart?.total && (
+              <div className="flex justify-between items-center px-1 pt-1">
+                <span className="text-sm text-muted-foreground">Итого</span>
+                <span className="font-extrabold text-foreground">{cart.total} BYN</span>
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="rounded-2xl border border-border bg-card p-8">
           <h1 className="text-2xl font-extrabold text-foreground mb-4">Оформление заказа</h1>
           <div className="rounded-xl border border-border bg-muted/30 p-4 mb-6">

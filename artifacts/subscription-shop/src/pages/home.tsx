@@ -1,8 +1,8 @@
 import { Link, useLocation } from "wouter";
 import { useListProducts, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { ShoppingCart, Zap, Star } from "lucide-react";
-import { useState } from "react";
+import { ShoppingCart, Star, ChevronDown } from "lucide-react";
+import { useState, useMemo } from "react";
 import { SEO } from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
 
@@ -68,12 +68,89 @@ const websiteJsonLd = {
   }
 };
 
+const FAQ_ITEMS = [
+  {
+    q: "Нужен ли пароль от моего аккаунта?",
+    a: "Нет, пароль не нужен. Для подключения подписки достаточно адреса электронной почты, привязанного к аккаунту. Мы никогда не просим пароль — это противоречит нашей политике безопасности.",
+  },
+  {
+    q: "Как происходит оплата?",
+    a: "Оплата производится через ЕРИП белорусской картой любого банка. После оформления заявки мы пришлём реквизиты для оплаты в Telegram.",
+  },
+  {
+    q: "Что если подписку заблокируют или отзовут?",
+    a: "Мы даём гарантию замены. Если с подпиской возникнут проблемы по нашей вине, мы бесплатно подключим новую или вернём деньги.",
+  },
+  {
+    q: "Чем это отличается от покупки напрямую на сайте?",
+    a: "Сервисы Claude, ChatGPT и Grok не принимают белорусские карты напрямую. Мы берём на себя всё техническое оформление и активируем подписку на ваш существующий аккаунт — без VPN и иностранных карт.",
+  },
+  {
+    q: "Как быстро активируют подписку?",
+    a: "В рабочее время (10:00–20:00) активация занимает от 5 до 30 минут после подтверждения оплаты. Если заявка поступила в нерабочее время, обрабатываем утром следующего дня.",
+  },
+  {
+    q: "Поддерживается ли несколько устройств?",
+    a: "Да, подписки Claude и ChatGPT работают на всех ваших устройствах одновременно — компьютер, телефон, планшет. Ограничений по количеству устройств нет.",
+  },
+];
+
+function useUrgencyMessage() {
+  return useMemo(() => {
+    const now = new Date();
+    const mskHour = (now.getUTCHours() + 3) % 24;
+    if (mskHour >= 10 && mskHour < 20) {
+      return { icon: "⚡", text: "Активируем в течение часа" };
+    }
+    return { icon: "🕐", text: "Оставьте заявку — ответим утром" };
+  }, []);
+}
+
+function FaqSection() {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <section aria-label="Частые вопросы" className="border-b border-border bg-background">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+        <h2 className="text-xl font-bold text-foreground mb-5">Частые вопросы</h2>
+        <div className="divide-y divide-border rounded-2xl border border-border overflow-hidden">
+          {FAQ_ITEMS.map((item, idx) => {
+            const isOpen = open === idx;
+            return (
+              <div key={idx}>
+                <button
+                  onClick={() => setOpen(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left bg-card hover:bg-muted/40 transition-colors"
+                >
+                  <span className="text-sm font-semibold text-foreground">{item.q}</span>
+                  <ChevronDown
+                    size={16}
+                    className="shrink-0 text-muted-foreground transition-transform duration-200"
+                    style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                    aria-hidden="true"
+                  />
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-4 pt-1 bg-card text-sm text-muted-foreground leading-relaxed">
+                    {item.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const { data: products, isLoading } = useListProducts();
   const addToCart = useAddToCart();
   const queryClient = useQueryClient();
   const [added, setAdded] = useState<Record<number, boolean>>({});
   const [, navigate] = useLocation();
+  const urgency = useUrgencyMessage();
 
   function handleAddToCart(productId: number) {
     addToCart.mutate(
@@ -140,6 +217,12 @@ export default function Home() {
               ★ Популярные
             </button>
           </div>
+
+          {/* Сообщение о срочности */}
+          <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+            <span>{urgency.icon}</span>
+            <span>{urgency.text}</span>
+          </div>
         </div>
       </section>
 
@@ -153,7 +236,7 @@ export default function Home() {
               { n: "2", title: "Мы свяжемся с вами", text: "Напишем в Telegram и проведём вас по шагам." },
               { n: "3", title: "Мы активируем подписку", text: "Вручную подключим тариф к вашему аккаунту." },
               { n: "4", title: "Начинайте пользоваться", text: "Получите уведомление и пользуйтесь подпиской." },
-            ].map((step, i, arr) => (
+            ].map((step) => (
               <div key={step.n} className="relative flex items-start gap-3">
                 <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-xs shrink-0 z-10">
                   {step.n}
@@ -182,6 +265,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* FAQ */}
+      <FaqSection />
 
       {/* Популярные подписки */}
       {!isLoading && (products?.some((p) => p.popular)) && (
