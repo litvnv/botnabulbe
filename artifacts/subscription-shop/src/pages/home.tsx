@@ -100,7 +100,7 @@ function useUrgencyMessage() {
     const now = new Date();
     const mskHour = (now.getUTCHours() + 3) % 24;
     if (mskHour >= 10 && mskHour < 20) {
-      return { icon: "⚡", text: "Активируем в течение часа" };
+      return { icon: "⚡", text: "Активируем за 5 минут" };
     }
     return { icon: "🕐", text: "Оставьте заявку — ответим утром" };
   }, []);
