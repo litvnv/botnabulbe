@@ -201,7 +201,7 @@ export default function Home() {
           </div>
 
           <p className="text-sm text-muted-foreground max-w-xl mx-auto mb-3">
-            Оплата белорусской картой по ЕРИП. Ручная активация на ваш аккаунт.
+            Оплата белорусской картой по ЕРИП. Персональная активация на ваш аккаунт.
           </p>
 
           <div className="flex flex-row items-center justify-center gap-2.5">
@@ -218,10 +218,13 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Сообщение о срочности */}
-          <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
-            <span>{urgency.icon}</span>
-            <span>{urgency.text}</span>
+          {/* Сообщение о срочности + якорная цена */}
+          <div className="mt-3 flex flex-col items-center gap-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+              <span>{urgency.icon}</span>
+              <span>{urgency.text}</span>
+            </div>
+            <p className="text-xs text-muted-foreground">Тарифы от 16 BYN</p>
           </div>
         </div>
       </section>
@@ -254,8 +257,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Популярные подписки */}
-      {!isLoading && (products?.some((p) => p.popular)) && (
+      {/* Популярные подписки — только Pro-тарифы (p.popular && p.tier === "pro") */}
+      {!isLoading && (products?.some((p) => p.popular && p.tier === "pro")) && (
         <section id="popular" aria-label="Популярные подписки" className="border-b border-border bg-muted/30">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
             <div className="flex items-center gap-2 mb-6">
@@ -263,7 +266,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-foreground">Популярные подписки</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {products!.filter((p) => p.popular).slice().sort((a, b) => (BRAND_ORDER[a.brand] ?? 99) - (BRAND_ORDER[b.brand] ?? 99)).map((product) => (
+              {products!.filter((p) => p.popular && p.tier === "pro").slice().sort((a, b) => (BRAND_ORDER[a.brand] ?? 99) - (BRAND_ORDER[b.brand] ?? 99)).map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product as Product}
@@ -329,11 +332,11 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
     <article
       className="relative flex flex-col rounded-2xl border-2 bg-card overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
       style={{
-        borderColor: product.popular ? c.primary : c.light,
-        boxShadow: product.popular ? `0 0 0 2px ${c.primary}22` : undefined,
+        borderColor: (product.popular && product.tier === "pro") ? c.primary : c.light,
+        boxShadow: (product.popular && product.tier === "pro") ? `0 0 0 2px ${c.primary}22` : undefined,
       }}
     >
-      {product.popular && (
+      {product.popular && product.tier === "pro" && (
         <div
           className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide text-white"
           style={{ background: c.gradient }}

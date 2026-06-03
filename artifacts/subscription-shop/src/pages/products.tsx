@@ -71,13 +71,15 @@ export default function Products() {
     });
   }
 
+  const isPopular = (p: { popular: boolean; tier: string }) => p.popular && p.tier === "pro";
+
   const filteredProducts = products
     ? (activeFilter === "all"
         ? products
         : products.filter((p) => p.brand === activeFilter)
       )
         .slice()
-        .sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0))
+        .sort((a, b) => (isPopular(b) ? 1 : 0) - (isPopular(a) ? 1 : 0))
     : [];
 
   const availableBrands = BRANDS.filter((b) => products?.some((p) => p.brand === b));
@@ -180,12 +182,12 @@ export default function Products() {
                   key={product.id}
                   className="relative flex flex-col rounded-2xl border-2 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
                   style={{
-                    borderColor: product.popular ? c.primary : c.light,
+                    borderColor: isPopular(product) ? c.primary : c.light,
                     backgroundColor: "#fff",
-                    boxShadow: product.popular ? `0 0 0 2px ${c.primary}22` : undefined,
+                    boxShadow: isPopular(product) ? `0 0 0 2px ${c.primary}22` : undefined,
                   }}
                 >
-                  {product.popular && (
+                  {isPopular(product) && (
                     <span
                       className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wide text-white px-2 py-0.5 rounded-full"
                       style={{ background: c.gradient }}

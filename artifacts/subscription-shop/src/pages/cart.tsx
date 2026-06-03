@@ -116,7 +116,22 @@ export default function Cart() {
 
       <main className="max-w-lg mx-auto px-4 sm:px-6 py-12">
 
-        {/* Блок выбранного товара */}
+        {/* Пустая корзина */}
+        {cart && cartItems.length === 0 && (
+          <div className="rounded-2xl border border-border bg-card p-10 text-center">
+            <div className="text-4xl mb-4">🛒</div>
+            <h1 className="text-xl font-extrabold text-foreground mb-2">Корзина пуста</h1>
+            <p className="text-sm text-muted-foreground mb-6">Добавьте подписку, чтобы оформить заказ.</p>
+            <a
+              href="/products"
+              className="inline-block px-6 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity"
+            >
+              Перейти в каталог
+            </a>
+          </div>
+        )}
+
+        {/* Сводка заказа + форма */}
         {cartItems.length > 0 && (
           <div className="mb-5 space-y-2">
             {cartItems.map((item) => {
@@ -171,16 +186,16 @@ export default function Cart() {
                 </div>
               );
             })}
-            {cart?.total && (cartItems.length > 1 || cartItems.some(i => i.quantity > 1)) && (
-              <div className="flex justify-between items-center px-1 pt-1">
-                <span className="text-sm text-muted-foreground">Итого</span>
-                <span className="font-extrabold text-foreground">{cart.total} BYN</span>
+            {cart?.total != null && (
+              <div className="flex justify-between items-center px-1 pt-2 border-t border-border mt-1">
+                <span className="text-sm font-semibold text-foreground">Итого</span>
+                <span className="font-extrabold text-foreground text-lg">{cart.total} BYN</span>
               </div>
             )}
           </div>
         )}
 
-        <div className="rounded-2xl border border-border bg-card p-8">
+        {cartItems.length > 0 && <div className="rounded-2xl border border-border bg-card p-8">
           <h1 className="text-2xl font-extrabold text-foreground mb-4">Оформление заказа</h1>
           <div className="rounded-xl border border-border bg-muted/30 p-4 mb-6">
             <p className="text-sm font-semibold text-foreground mb-1">Как проходит активация?</p>
@@ -220,19 +235,22 @@ export default function Cart() {
             </p>
 
             <div>
-              <label className="block text-sm font-medium mb-1" htmlFor="customer-email">Email</label>
+              <label className="block text-sm font-medium mb-1" htmlFor="customer-login">
+                Логин Telegram{" "}
+                <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full">рекомендуем — ответим быстрее</span>
+              </label>
               <input
-                id="customer-email"
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                placeholder="ivan@example.com"
+                id="customer-login"
+                type="text"
+                value={form.login}
+                onChange={(e) => setForm((f) => ({ ...f, login: e.target.value }))}
+                placeholder="@username"
                 className="w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1" htmlFor="customer-phone">Телефон (Telegram / Viber)</label>
+              <label className="block text-sm font-medium mb-1" htmlFor="customer-phone">Телефон</label>
               <input
                 id="customer-phone"
                 type="tel"
@@ -244,13 +262,13 @@ export default function Cart() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1" htmlFor="customer-login">Логин Telegram</label>
+              <label className="block text-sm font-medium mb-1" htmlFor="customer-email">Email</label>
               <input
-                id="customer-login"
-                type="text"
-                value={form.login}
-                onChange={(e) => setForm((f) => ({ ...f, login: e.target.value }))}
-                placeholder="@username"
+                id="customer-email"
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                placeholder="ivan@example.com"
                 className="w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
               />
             </div>
@@ -265,7 +283,7 @@ export default function Cart() {
               {submitting ? "Оформляем заказ..." : "Оформить заказ"}
             </button>
           </form>
-        </div>
+        </div>}
       </main>
     </div>
   );
