@@ -248,21 +248,9 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground mb-3">
+          <p className="text-xs text-muted-foreground">
             🔒 Подписка подключается на ваш личный аккаунт. Все ваши чаты, настройки и история сохраняются.
           </p>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { icon: "⚡", text: "Активация от 5 до 10 минут" },
-              { icon: "🔒", text: "Данные не передаются третьим лицам" },
-              { icon: "💬", text: "Поддержка в Telegram 24/7" },
-            ].map((note) => (
-              <div key={note.icon} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted/50 border border-border text-xs text-muted-foreground">
-                <span>{note.icon}</span>
-                <span>{note.text}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
