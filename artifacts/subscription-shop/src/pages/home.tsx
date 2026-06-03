@@ -266,9 +266,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <FaqSection />
-
       {/* Популярные подписки */}
       {!isLoading && (products?.some((p) => p.popular)) && (
         <section id="popular" aria-label="Популярные подписки" className="border-b border-border bg-muted/30">
@@ -291,6 +288,8 @@ export default function Home() {
         </section>
       )}
 
+      {/* FAQ */}
+      <FaqSection />
 
       <footer className="border-t border-border mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 text-sm text-muted-foreground">
