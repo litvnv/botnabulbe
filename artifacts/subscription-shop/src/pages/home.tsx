@@ -224,7 +224,7 @@ export default function Home() {
               <span>{urgency.icon}</span>
               <span>{urgency.text}</span>
             </div>
-            <p className="text-xs text-muted-foreground">Тарифы от 16 BYN</p>
+            <p className="text-xs text-muted-foreground">Тарифы от 75 BYN</p>
           </div>
         </div>
       </section>
