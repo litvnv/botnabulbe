@@ -167,13 +167,13 @@ export default function Products() {
         </div>
 
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[1, 2, 3, 4, 5, 6].map((i) => <div key={i} className="h-48 rounded-2xl bg-muted animate-pulse" />)}
           </div>
         ) : filteredProducts.length === 0 ? (
           <p className="text-muted-foreground py-10 text-center">Нет доступных планов.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredProducts.map((product) => {
               const c = brandColor(product.brand);
               const isPending = pending === product.id;
@@ -211,7 +211,7 @@ export default function Products() {
                       {product.description && <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>}
                     </div>
                     {(product.features as string[]).length > 0 && (
-                      <ul className="space-y-1.5" aria-label="Возможности тарифа">
+                      <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
                         {(product.features as string[]).map((feature, i) => (
                           <li key={i} className="flex items-start gap-2 text-sm">
                             <span

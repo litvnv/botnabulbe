@@ -265,7 +265,7 @@ export default function Home() {
               <Star size={18} className="text-amber-500 fill-amber-400" />
               <h2 className="text-2xl font-bold text-foreground">Популярные подписки</h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {products!.filter((p) => p.popular && p.tier === "pro").slice().sort((a, b) => (BRAND_ORDER[a.brand] ?? 99) - (BRAND_ORDER[b.brand] ?? 99)).map((product) => (
                 <ProductCard
                   key={product.id}
@@ -357,7 +357,7 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
           <h3 className="font-bold text-lg text-card-foreground leading-tight">{product.name}</h3>
           <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>
         </div>
-        <ul className="space-y-1.5" aria-label="Возможности тарифа">
+        <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
           {product.features.map((feature, i) => (
             <li key={i} className="flex items-start gap-2 text-sm text-foreground">
               <span
