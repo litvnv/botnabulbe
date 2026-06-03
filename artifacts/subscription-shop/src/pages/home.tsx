@@ -355,10 +355,10 @@ function ProductCard({ product, onAddToCart, justAdded }: { product: Product; on
             <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">{tierLabel[product.tier] ?? product.tier}</span>
           </div>
           <h3 className="font-bold text-lg text-card-foreground leading-tight">{product.name}</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{product.description}</p>
+          <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>
         </div>
         <ul className="space-y-1.5 flex-1" aria-label="Возможности тарифа">
-          {product.features.map((feature, i) => (
+          {product.features.slice(0, 4).map((feature, i) => (
             <li key={i} className="flex items-start gap-2 text-sm text-foreground">
               <span
                 className="mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold text-white"
